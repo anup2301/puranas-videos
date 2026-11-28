@@ -12,3 +12,7 @@ One line per story. Marker: ✅ completed (posted) or ⬜ not completed yet. Onl
 | 007-ajamila | Ajamila, the power of the holy name | The man who called his son's name, Narayana (Bhagavata Purana, Canto 6) | ⬜ pending | - | pending | not rendered yet |
 
 Update the Marker and YouTube columns after each day's post.
+| 006-vamana | Vamana and Bali, three steps of land | Bhagavata Canto 8 | ✅ completed | YouTube 2026-11-24, Facebook 2026-11-26 | uploaded | not kept |
+| 007-ajamila | Ajamila, the power of the holy name | Bhagavata Canto 6 | ✅ completed | YouTube 2026-11-26, Facebook 2026-11-27 | uploaded | not kept |
+| 008-samudra-manthan | The Poison That Came Before the Nectar | Bhagavata Canto 8 | ✅ completed | YouTube 2026-11-27, Facebook 2026-11-28 | uploaded | not kept |
+| 009-matsya | The Fish That Kept Growing, Matsya and Manu | Bhagavata Canto 8 | ⬜ staged, uploads 2026-11-28 9 PM | - | pending | https://raw.githubusercontent.com/anup2301/puranas-videos/main/media/latest-en.mp4 (while staged) |
