@@ -26,17 +26,19 @@ function whiteElephant(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale
 function horse(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 7; ctx.strokeStyle = INK; for (const lx of [-70, -35, 40, 75]) { rr(lx - 9, 0, 18, 80, 6); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(0, -15, 100, 50, 0, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(70, -40); ctx.lineTo(130, -120); ctx.lineTo(175, -100); ctx.lineTo(140, -50); ctx.closePath(); ctx.fill(); ctx.stroke(); circle(150, -100, 5, INK); ctx.restore(); }
 
 
+function bubble(x, y, txt, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.font = '900 40px Inter, NotoDev'; const tw = ctx.measureText(txt).width + 50; rr(-tw / 2, -40, tw, 80, 28); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-20, 40); ctx.lineTo(-40, 80); ctx.lineTo(10, 40); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 2); ctx.restore(); }
 function fish(x, y, s = 1, dir = 1, col = '#F2B84B') { ctx.save(); ctx.translate(x, y); ctx.scale(dir * s, s); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-170, 0); ctx.quadraticCurveTo(-30, -110, 120, -20); ctx.quadraticCurveTo(60, 70, -30, 70); ctx.quadraticCurveTo(-120, 70, -170, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(-250, -60); ctx.lineTo(-240, 50); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-20, -75); ctx.quadraticCurveTo(10, -140, 50, -60); ctx.fill(); ctx.stroke(); circle(70, -20, 14, INK); circle(74, -23, 5, '#FFFFFF'); ctx.beginPath(); ctx.moveTo(100, -60); ctx.lineTo(160, -140); ctx.stroke(); ctx.restore(); }
 function boat(x, y, s = 1, t = 0) { ctx.save(); ctx.translate(x, y + Math.sin(t * 2) * 8); ctx.rotate(Math.sin(t * 1.5) * 0.03); ctx.scale(s, s); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.fillStyle = '#B98B5E'; ctx.beginPath(); ctx.moveTo(-230, -40); ctx.lineTo(230, -40); ctx.lineTo(170, 60); ctx.lineTo(-170, 60); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, -260); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -250); ctx.lineTo(120, -80); ctx.lineTo(0, -80); ctx.closePath(); ctx.fillStyle = '#FFF1D6'; ctx.fill(); ctx.stroke(); ctx.restore(); }
 
 export function buildShots() {
   const S = [], CUES = [], add = (o) => (S.push(o), o), cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
-  // 1 hook: close-up golden fish glowing in teal water, camera pushes in
-  add({ id: 'F01', at: cut(0), cam: [540, 880], zoom: 0.26, note: 'golden fish glows in the dark water (push-in)', draw(lt, d, t) {
-    grad('#0E5A74', '#1B8FA8', '#59C9CF'); for (let i = 0; i < 14; i++) circle((i * 131 + t * 25) % W, 1800 - ((i * 197 + t * 70) % 1600), 8 + (i % 4) * 5, 'rgba(255,255,255,0.35)');
-    K.burst(540, 900, 320 + 12 * Math.sin(t * 3), '#FFE29A', 0.45); fish(540 + Math.sin(t * 2) * 20, 900, 1.5, 1); pill(HI ? '' : 'THAT FISH WAS GOD', 540, 260, 0.95);
-  } }); cue(0.3, 'whoosh'); cue(1.0, 'sparkle', { gain: 0.5 });
+  // 1 hook: a tiny fish in the king's cupped hands begs for help (bubble), push-in on the fish
+  add({ id: 'F01', at: cut(0), cam: [540, 980], zoom: 0.3, note: 'tiny fish begging in the king hands', draw(lt, d, t) {
+    grad('#FFD9A0', '#BFE8F0', '#6CC3D5'); sun(820, 380, 150); waves(t, GROUND - 10, ['#BFE6FA', '#8FD0F2', '#5BB6E8']);
+    K.being({ x: 460, y: GROUND + 40, h: 800, kind: 'sage', t, mood: 'shock', arms: K.ARMS.pray }); fish(470, GROUND - 400 + Math.sin(t * 5) * 6, 0.32, 1);
+    K.burst(470, GROUND - 400, 120, '#FFE29A', 0.5); bubble(640, 520 + Math.sin(t * 3) * 6, 'SAVE ME!', 1.2); pill(HI ? '' : 'THAT FISH WAS GOD', 540, 240, 0.95);
+  } }); cue(0.2, 'whoosh'); cue(0.9, 'sparkle', { gain: 0.5 });
   // 2 king at the river, small fish in his hands (close, eye-level)
   add({ id: 'F02', at: cut(1), cam: [540, 950], zoom: 0.2, note: 'king in the river, tiny fish swims into his palms', draw(lt, d, t) {
     grad('#FFD9A0', '#BFE8F0', '#6CC3D5'); sun(820, 380, 140); waves(t, GROUND - 20, ['#BFE6FA', '#8FD0F2', '#5BB6E8']);
@@ -45,22 +47,24 @@ export function buildShots() {
   // 3 fish pleads; king places it in a small pot (low camera angle on the pot)
   add({ id: 'F03', at: cut(2), cam: [600, 1150], zoom: 0.2, note: 'low angle on the pot with the small fish', draw(lt, d, t) {
     grad('#FFE6B8', '#FFD1A0', '#FFB88A'); line([[-300, GROUND], [W + 300, GROUND]], INK, 5);
-    K.being({ x: 300, y: GROUND, h: 840, kind: 'sage', t, mood: 'bless', arms: K.ARMS.bless }); pot(760, GROUND - 60, 2.0); fish(760, GROUND - 210 + Math.sin(t * 3) * 10, 0.3, 1); pill(HI ? '' : 'SAVE ME', 760, 330, 1.0);
+    K.being({ x: 300, y: GROUND, h: 840, kind: 'sage', t, mood: 'bless', arms: K.ARMS.bless }); pot(760, GROUND - 60, 2.0); fish(760, GROUND - 210 + Math.sin(t * 3) * 10, 0.3, 1); bubble(760, 420, 'SAVE ME FROM THE BIG FISH', 0.7);
   } }); cue(cut(2), 'whoosh'); cue(cut(2) + 1.8, 'thud', { gain: 0.4 });
   // 4 growth: pot, pond, lake, river, sea; the fish keeps scaling up
   add({ id: 'F04', at: cut(3), cam: [540, 900], zoom: 0.14, note: 'fish grows through pot, pond, lake, river, sea', draw(lt, d, t) {
     const u = seg(lt, 0, d); const stage = Math.min(4, Math.floor(u * 5)); const cols = [['#FFE6B8', '#FFD1A0'], ['#C9E8A8', '#8FD0F2'], ['#BFD8F5', '#6CA9E8'], ['#A8D8E8', '#4FA3C7'], ['#7FC1E0', '#1F6FA8']][stage];
-    grad(cols[0], cols[1], cols[1]); waves(t, 1050, [cols[1] === '#FFD1A0' ? '#E0B58A' : '#BFE6FA', '#8FD0F2']); fish(540, 1000 - stage * 20, lerp(0.3, 1.6, eio(u)), 1);
+    grad(cols[0], cols[1], cols[1]); if (stage === 0) { pot(540, 1150, 2.6); } else if (stage === 1) { circle(540, 1150, 330, INK); ctx.save(); ctx.beginPath(); ctx.ellipse(540, 1150, 420, 170, 0, 0, TAU); ctx.fillStyle = '#6CC3D5'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); } else waves(t, 1050 - stage * 10, ['#BFE6FA', '#8FD0F2']); fish(540, 1000 - stage * 20, lerp(0.3, 1.6, eio(u)), 1);
     pill(HI ? '' : ['A POT', 'A POND', 'A LAKE', 'A RIVER', 'THE SEA'][stage], 540, 230, 1.2);
   } }); cue(cut(3), 'whoosh'); cue(cut(3) + 1.5, 'sparkle', { gain: 0.4 });
   // 5 revelation: king bows, Vishnu glow behind the fish
   add({ id: 'F05', at: cut(4), cam: [540, 700], zoom: 0.26, note: 'king bows before a glowing giant fish', draw(lt, d, t) {
-    grad('#1B2F6B', '#3F5DB8', '#7FA8E8'); K.burst(700, 720, 420 + 14 * Math.sin(t * 3), '#FFE29A', 0.45); fish(720, 760, 1.7, -1); K.being({ x: 220, y: GROUND, h: 700, kind: 'sage', t, mood: 'shock', arms: K.ARMS.pray }); line([[-300, GROUND], [W + 300, GROUND]], '#9EB6E8', 5); pill(HI ? '' : 'WHO ARE YOU?', 300, 250, 1.0);
+    grad('#1B2F6B', '#3F5DB8', '#7FA8E8'); K.burst(700, 720, 420 + 14 * Math.sin(t * 3), '#FFE29A', 0.45); K.being({ x: 720, y: 980, h: 1100, kind: 'god', glow: P.vishnu, t, mood: 'bless', arms: K.ARMS.four, aura: 1 }); fish(720, 1000, 1.3, -1); K.being({ x: 220, y: GROUND, h: 700, kind: 'sage', t, mood: 'shock', arms: K.ARMS.pray }); line([[-300, GROUND], [W + 300, GROUND]], '#9EB6E8', 5); pill(HI ? '' : 'WHO ARE YOU?', 300, 250, 1.0);
   } }); cue(cut(4), 'whoosh'); cue(cut(4) + 1.0, 'sparkle', { gain: 0.6 });
-  // 6 Vishnu as golden fish warns of the flood: dark storm
-  add({ id: 'F06', at: cut(5), cam: [540, 760], zoom: 0.22, note: 'tilted storm sky, seven-day warning', draw(lt, d, t) {
+  // 6 seven-day warning: houses with a rising flood
+  add({ id: 'F06', at: cut(5), cam: [540, 900], zoom: 0.2, note: 'storm; flood rises over little houses; big 7', draw(lt, d, t) {
     grad('#2A2F4F', '#4E4A7F', '#7E5E9A'); for (let i = 0; i < 6; i++) circle(100 + i * 190 + Math.sin(t + i) * 25, 240 + (i % 2) * 100, 100, 'rgba(25,20,55,0.6)');
-    ctx.save(); ctx.translate(540, 900); ctx.rotate(-0.05); ctx.translate(-540, -900); K.burst(540, 900, 320, '#FFE29A', 0.4); fish(540, 900, 1.6, 1); ctx.restore(); pill(HI ? '' : '7 DAYS', 540, 220, 1.3, '#FFB3B3');
+    for (let i = 0; i < 24; i++) line([[(i * 61 + t * 500) % (W + 200) - 100, (i * 83) % 900], [(i * 61 + t * 500) % (W + 200) - 135, ((i * 83) % 900) + 60]], 'rgba(255,255,255,0.35)', 3);
+    for (const hx of [160, 440, 720, 940]) { rr(hx - 70, 1040, 140, 110, 6); ctx.fillStyle = '#E8C99B'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.moveTo(hx - 90, 1040); ctx.lineTo(hx, 970); ctx.lineTo(hx + 90, 1040); ctx.closePath(); ctx.fillStyle = '#B5503C'; ctx.fill(); ctx.stroke(); }
+    const lvl = 1260 - eio(seg(lt, 0.4, 3.0)) * 330; waves(t, lvl, ['#6EA8E8', '#4F86C7']); ctx.save(); ctx.font = '900 360px Inter, NotoDev'; ctx.textAlign = 'center'; ctx.lineWidth = 30; ctx.strokeStyle = INK; ctx.strokeText('7', 540, 620); ctx.fillStyle = '#FFE29A'; ctx.fillText('7', 540, 620); ctx.restore(); pill(HI ? '' : 'DAYS UNTIL THE FLOOD', 540, 240, 0.95, '#FFB3B3');
   } }); cue(cut(5), 'whoosh'); cue(cut(5) + 1.2, 'thud', { gain: 0.6 });
   // 7 load the boat: seeds, herbs, animals, seven sages (wide, pan right)
   add({ id: 'F07', at: cut(6), cam: [540, 900], zoom: 0.04, note: 'loading the boat, slow pan', draw(lt, d, t) {
@@ -70,7 +74,7 @@ export function buildShots() {
   // 8 the flood: boat tied to the fish's horn with Vasuki (low wide angle)
   add({ id: 'F08', at: cut(7), cam: [540, 1000], zoom: 0.18, note: 'flood: boat tied to the horn with the serpent rope', draw(lt, d, t) {
     grad('#27315C', '#3E5A9A', '#5B87C7'); for (let i = 0; i < 24; i++) line([[(i * 61 + t * 600) % (W + 200) - 100, (i * 83) % 900], [(i * 61 + t * 600) % (W + 200) - 140, ((i * 83) % 900) + 70]], 'rgba(255,255,255,0.4)', 3); waves(t, 1150, ['#6EA8E8', '#4F86C7', '#3A67A8']);
-    fish(220, 1100, 1.3, 1); ctx.save(); ctx.beginPath(); ctx.strokeStyle = '#8E6AD0'; ctx.lineWidth = 16; for (let x = 330; x <= 640; x += 12) { const yy = 980 + Math.sin(x * 0.05 + t * 3) * 10; x === 330 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); } ctx.stroke(); ctx.restore(); boat(840, 1040, 1.2, t); pill(HI ? '' : 'THE GREAT FLOOD', 540, 240, 1.0);
+    fish(220, 1100, 1.3, 1); const hx = 220 + 160 * 1.3, hy = 1100 - 140 * 1.3, bx = 840 - 230 * 1.2, by = 1040 - 20 * 1.2; ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); for (let k = 0; k <= 30; k++) { const q = k / 30; const px = lerp(hx, bx, q), py = lerp(hy, by, q) + Math.sin(q * 9 + t * 3) * 12; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.strokeStyle = INK; ctx.lineWidth = 26; ctx.stroke(); ctx.strokeStyle = '#8E6AD0'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); boat(840, 1040, 1.2, t); pill(HI ? '' : 'TIED WITH THE SERPENT VASUKI', 540, 240, 0.85);
   } }); cue(cut(7), 'whoosh'); cue(cut(7) + 0.8, 'thud', { gain: 0.5 });
   // 9 the fish pulls the boat through the dark waters; the king learns (wide to close)
   add({ id: 'F09', at: cut(8), cam: [640, 900], zoom: 0.24, note: 'fish pulls the boat; golden light of wisdom', draw(lt, d, t) {

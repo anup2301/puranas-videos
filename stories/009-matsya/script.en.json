@@ -1,10 +1,10 @@
 {
   "title": "The Fish That Kept Growing | Matsya and Manu",
-  "voice": "bm_fable",
-  "speed": 0.98,
+  "voice": "bm_george",
+  "speed": 0.93,
   "lead": 0.4,
   "outro": 1.0,
-  "gap": 0.32,
+  "gap": 0.45,
   "music": "bed",
   "sources": [
     "Bhagavata Purana, Canto 8, chapter 24."
