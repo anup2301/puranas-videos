@@ -1,0 +1,58 @@
+{
+  "title": "The Boy Who Danced on a Poisonous Serpent | Krishna and Kaliya",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "lead": 0.4,
+  "outro": 1.0,
+  "gap": 0.4,
+  "music": "bed",
+  "sources": [
+    "Bhagavata Purana, Canto 10, chapters 15-16."
+  ],
+  "lines": [
+    {
+      "text": "A little boy jumped into a poisoned river, to face a serpent with many heads.",
+      "caps": "A little *boy | jumped into a *poisoned river | to face a *serpent."
+    },
+    {
+      "text": "The serpent Kaliya had poisoned the Yamuna. Even birds flying above it fell dead.",
+      "caps": "*Kaliya | poisoned the *river. | Even *birds fell dead."
+    },
+    {
+      "text": "One day the cowherd boys and their cows drank that water, and fell lifeless.",
+      "caps": "The boys and cows | *drank the water | and fell *lifeless."
+    },
+    {
+      "text": "Krishna saw them, and with one loving glance, he brought them back to life.",
+      "caps": "One *loving glance | brought them *back to life."
+    },
+    {
+      "text": "Then he climbed a tree, tightened his belt, and leaped into the water.",
+      "caps": "He climbed a *tree, | tightened his *belt, | and *leaped."
+    },
+    {
+      "text": "Kaliya rose in fury and wrapped himself around the boy.",
+      "caps": "Kaliya rose in *fury | and *wrapped around him."
+    },
+    {
+      "text": "On the shore, everyone who loved him cried out in fear.",
+      "caps": "On the shore, | everyone *cried out."
+    },
+    {
+      "text": "But Krishna grew larger, and broke free. He climbed onto the serpent's hoods, and began to dance.",
+      "caps": "Krishna *grew, | broke *free, | and began to *dance."
+    },
+    {
+      "text": "Each time a head rose, he pressed it down with his feet. Kaliya was spent.",
+      "caps": "Each head that rose | was *pressed down. | Kaliya was *spent."
+    },
+    {
+      "text": "Kaliya's wives begged for mercy. Krishna spared him, and sent him away from the Yamuna.",
+      "caps": "His wives *begged for mercy. | Krishna *spared him."
+    },
+    {
+      "text": "The river was pure again. Courage is walking in anyway. Follow for more stories.",
+      "caps": "The river was *pure again. | Courage is *walking in anyway. | Follow for *more stories."
+    }
+  ]
+}
