@@ -16,3 +16,5 @@ Update the Marker and YouTube columns after each day's post.
 | 007-ajamila | Ajamila, the power of the holy name | Bhagavata Canto 6 | ✅ completed | YouTube 2026-11-26, Facebook 2026-11-27 | uploaded | not kept |
 | 008-samudra-manthan | The Poison That Came Before the Nectar | Bhagavata Canto 8 | ✅ completed | YouTube 2026-11-27, Facebook 2026-11-28 | uploaded | not kept |
 | 009-matsya | The Fish That Kept Growing, Matsya and Manu | Bhagavata Canto 8 | ⬜ staged, uploads 2026-11-28 9 PM | - | pending | https://raw.githubusercontent.com/anup2301/puranas-videos/main/media/latest-en.mp4 (while staged) |
+| 010-kaliya | Krishna and Kaliya (old Divine Lines version) | Bhagavata Canto 10 | ✅ completed (YouTube only) | YouTube 2026-11-30 | uploaded | not kept; to be remade with Krishna named in line 1 |
+| 011-nilakantha | The Night Shiva Drank the Poison That Could End the World (Purana Glow) | Bhagavata Canto 8 ch. 7 | ⬜ posted to Facebook/Instagram 2026-12-02, YouTube upload 9 PM | Facebook 2026-12-02 | pending | https://raw.githubusercontent.com/anup2301/puranas-videos/main/media/latest-en.mp4 (while staged) |
