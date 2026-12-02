@@ -28,7 +28,7 @@ def git(*a):
 def build(story, lang):
     sid = story['id']; work = ROOT / 'work' / f'{sid}-{lang}'
     if work.exists(): shutil.rmtree(work)
-    shutil.copytree(ROOT / 'engine', work); (work / 'data').mkdir(); (work / 'renders').mkdir()
+    shutil.copytree(ROOT / ('engine-glow' if story.get('style') == 'purana-glow' else 'engine'), work); (work / 'data').mkdir(); (work / 'renders').mkdir()
     sdir = ROOT / 'stories' / sid
     shutil.copy(sdir / f'script.{lang}.json', work / 'script.json')
     (work / 'src' / 'shots.js').write_text((sdir / 'shots.js').read_text().replace('__HI__', 'true' if lang == 'hi' else 'false'))

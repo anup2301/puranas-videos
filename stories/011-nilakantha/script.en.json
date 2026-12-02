@@ -1,0 +1,58 @@
+{
+  "title": "The Night Shiva Drank the Poison That Could End the World",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "lead": 0.5,
+  "outro": 1.2,
+  "gap": 0.4,
+  "music": "bed",
+  "sources": [
+    "Bhagavata Purana, Canto 8, chapter 7 (the Halahala poison, the gods' prayer to Shiva, Shiva drinking it with Bhavani's approval, the blue mark on his throat). In some tellings (Shiva Purana and later retellings) Parvati holds his throat so the poison stays there; this short follows the Bhagavata outline."
+  ],
+  "lines": [
+    {
+      "text": "When the gods churned the ocean, the first thing to rise was not nectar.",
+      "caps": "When the gods *churned the ocean, | the first thing to rise | was not *nectar."
+    },
+    {
+      "text": "It was Halahala, a poison so deadly it could end the world.",
+      "caps": "It was *Halahala, | a poison that could | end the *world."
+    },
+    {
+      "text": "Gods and demons ran in fear, and no one could stop it.",
+      "caps": "Gods and demons *ran in fear, | and *no one | could stop it."
+    },
+    {
+      "text": "So they all went to Kailash, to the one who fears nothing, Shiva.",
+      "caps": "They went to *Kailash, | to the one who fears *nothing, | *Shiva."
+    },
+    {
+      "text": "Shiva saw their fear, and his heart filled with compassion.",
+      "caps": "Shiva saw their *fear, | and his heart filled | with *compassion."
+    },
+    {
+      "text": "With Parvati beside him, he cupped the poison in his hand.",
+      "caps": "With *Parvati beside him, | he *cupped the poison | in his hand."
+    },
+    {
+      "text": "And he drank it all.",
+      "caps": "And he *drank it all."
+    },
+    {
+      "text": "It could not harm him. It left only a blue mark on his throat.",
+      "caps": "It could not *harm him. | It left only a *blue mark | on his throat."
+    },
+    {
+      "text": "From that day, he was called Nilakantha, the blue-throated one.",
+      "caps": "From that day, | he was called *Nilakantha, | the *blue-throated one."
+    },
+    {
+      "text": "The gods bowed to him, and the churning went on.",
+      "caps": "The gods *bowed, | and the *churning | went on."
+    },
+    {
+      "text": "He took the poison so the world could live. Follow for more stories.",
+      "caps": "He took the *poison | so the world could *live. | Follow for *more stories."
+    }
+  ]
+}
