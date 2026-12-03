@@ -29,7 +29,6 @@ The owner runs the YouTube channel "Novamind Path" (also a Facebook Page and an 
 - `media/`: the video that is staged for upload. `STORIES.md`: a readable log. `kb/canon.md`: stories and sources. `AGENTS.md`: writing rules.
 - `skills/creative-writing-skills/` (copy of the haowjy skills, Apache 2.0) and `skills/puranas-story-writer/`.
 - `docs/HANDOFF_TECHNICAL_ARCHIVE.md`: the older technical notes (engine details, old fixes). Read it only if you need engine internals.
-- `uploads/gajendra-en.mp4`: a temporary copy of the Gajendra video (see section 8).
 
 ## 5. How to add a new story (checklist)
 1. Read `AGENTS.md`, `kb/canon.md`, `skills/puranas-story-writer/SKILL.md`. Follow the five steps (choose, research, plan, draft, review).
@@ -51,7 +50,7 @@ Warm sepia world (browns, amber, cream); jewel colors only on sacred figures; li
 ## 8. Current status (2026-12-03, about 11:00 IST)
 - Done and on YouTube: intro, Prahlada (2 parts), Dhruva (2 parts), Vamana, Ajamila, Samudra Manthan, Matsya, Kaliya (old look, says "a boy"), Nilakantha (first Purana Glow video, uploaded by hand-running Make on 12-03).
 - **012 Shiva's wedding** (Shiva Purana): staged for tonight 2026-12-03 9 PM. **013 The pillar of fire** (Shiva Purana): pending next. After that the queue is empty: write more stories first (ideas are in `kb/canon.md`).
-- Gajendra (005) was made but never reached YouTube (its file is `uploads/gajendra-en.mp4`, 4 MB, with title and description in `stories/005-gajendra/story.json`). Decide with the owner: upload it by hand in YouTube Studio, or remake it in Purana Glow and re-queue it. Delete `uploads/gajendra-en.mp4` afterwards.
+- Gajendra (005) was made but never reached YouTube. The owner decided on 2026-12-03 to leave it: do not upload or remake it.
 - Kaliya should be remade in Purana Glow with Krishna named in line 1 (needs a Krishna figure and a serpent). The Bhagavata has no "do not turn back or you turn to stone" line; do not add it without a source.
 - Views so far (vidIQ): Dhruva Part 1 about 1,318 (best), Dhruva Part 2 569, Samudra Manthan 430, Kaliya 196, Matsya 165, Vamana 121, Ajamila 16. Viewers watch only about 43% of most videos. Lever: shorter videos with a stronger first line and a clear picture for every line.
 

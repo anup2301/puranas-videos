@@ -5,7 +5,7 @@
 | 001 | Channel intro | - | on YouTube |
 | 002 | Prahlada and Narasimha (2 parts) | Bhagavata, Canto 7 | on YouTube |
 | 003-004 | Dhruva (2 parts) | Bhagavata, Canto 4 | on YouTube |
-| 005 | Gajendra, the elephant who stopped pulling | Bhagavata, Canto 8 | made, NOT on YouTube yet (file: uploads/gajendra-en.mp4) |
+| 005 | Gajendra, the elephant who stopped pulling | Bhagavata, Canto 8 | made but never uploaded; owner decided to leave it (2026-12-03) |
 | 006 | Vamana and Bali | Bhagavata, Canto 8 | on YouTube |
 | 007 | Ajamila | Bhagavata, Canto 6 | on YouTube |
 | 008 | Samudra Manthan | Bhagavata, Canto 8 | on YouTube |
