@@ -1,0 +1,59 @@
+{
+  "title": "Shiva Rode a Bull to His Own Wedding | Shiva Purana",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "lead": 0.5,
+  "outro": 1.2,
+  "gap": 0.4,
+  "music": "bed",
+  "sources": [
+    "Shiva Purana, Rudra Samhita, Parvati Khanda (the wedding of Shiva and Parvati: the procession, the gods who attend, Shiva on his bull Nandi, the ganas)",
+    "Kalidasa, Kumarasambhava (Parvati's penance to win Shiva). Retellings differ between texts; this short follows the common outline."
+  ],
+  "lines": [
+    {
+      "text": "Long ago, the whole universe gathered for a wedding.",
+      "caps": "Long *ago, | the whole *universe | gathered for a *wedding."
+    },
+    {
+      "text": "Vishnu came flying in on Garuda, the king of birds,",
+      "caps": "*Vishnu came flying | on *Garuda, | the king of *birds,"
+    },
+    {
+      "text": "while Indra rode his white elephant, and Brahma glided in on a swan.",
+      "caps": "*Indra rode his elephant, | and *Brahma | glided in on a *swan."
+    },
+    {
+      "text": "But the one everyone waited for was the lord of all three worlds, Shiva.",
+      "caps": "But *everyone waited | for the lord of | all three *worlds, | *Shiva."
+    },
+    {
+      "text": "And he did not arrive in a golden chariot.",
+      "caps": "He did not arrive | in a golden *chariot."
+    },
+    {
+      "text": "He rode his Nandi, the sacred white bull.",
+      "caps": "He rode his *Nandi, | the sacred *white bull."
+    },
+    {
+      "text": "Behind him, wild asuras and ghostly ganas danced the whole way,",
+      "caps": "Behind him, wild *asuras | and ghostly *ganas | danced the whole *way,"
+    },
+    {
+      "text": "while in the palace of the Himalayas, the bride was about to set out.",
+      "caps": "while in the *palace, | the *bride | was about to set *out."
+    },
+    {
+      "text": "After years of prayer, Parvati would finally marry him.",
+      "caps": "After years of *prayer, | *Parvati would finally | marry *him."
+    },
+    {
+      "text": "And that night, the heavens glowed with a million tiny lamps.",
+      "caps": "And that *night, | the *heavens glowed | with a million *lamps."
+    },
+    {
+      "text": "Follow for more stories.",
+      "caps": "Follow for *more stories."
+    }
+  ]
+}
