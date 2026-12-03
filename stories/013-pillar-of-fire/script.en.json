@@ -1,0 +1,58 @@
+{
+  "title": "Two Gods Raced to the End of a Pillar of Fire | Shiva Purana",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "lead": 0.5,
+  "outro": 1.2,
+  "gap": 0.4,
+  "music": "bed",
+  "sources": [
+    "Shiva Purana, Vidyeshvara Samhita (Brahma and Vishnu, the pillar of fire, the boar and the swan, the ketaki flower); also told in the Linga Purana. Retellings differ in detail (in some Bhairava cuts off Brahma's fifth head); this short follows the common outline."
+  ],
+  "lines": [
+    {
+      "text": "Two gods raced to find the end of a pillar of fire. One of them lied.",
+      "caps": "Two gods *raced | to find the end of a *pillar of fire. | One of them *lied."
+    },
+    {
+      "text": "Brahma, the creator, and Vishnu, the preserver, were arguing about which of them was greatest.",
+      "caps": "*Brahma and *Vishnu | argued about | which of them was *greatest."
+    },
+    {
+      "text": "Suddenly a blazing pillar of light rose between them, with no beginning and no end.",
+      "caps": "A blazing *pillar of light | rose between them, | with *no beginning | and *no end."
+    },
+    {
+      "text": "A voice said: whoever finds the end of this pillar is the greatest.",
+      "caps": "Whoever finds *the end | is the *greatest."
+    },
+    {
+      "text": "Vishnu became a boar, and dug deep down into the earth.",
+      "caps": "Vishnu became a *boar | and dug *down."
+    },
+    {
+      "text": "Brahma became a swan, and flew high up into the sky.",
+      "caps": "Brahma became a *swan | and flew *up."
+    },
+    {
+      "text": "For thousands of years Vishnu searched below. He found no end, and he admitted it.",
+      "caps": "Vishnu found *no end, | and he *admitted it."
+    },
+    {
+      "text": "But Brahma saw a ketaki flower falling from above, and told it to swear that he had seen the top.",
+      "caps": "Brahma met a *ketaki flower | and asked it to *swear | he had seen the *top."
+    },
+    {
+      "text": "Then Shiva appeared from the pillar, and the lie was exposed.",
+      "caps": "Then *Shiva appeared | and the *lie was exposed."
+    },
+    {
+      "text": "Vishnu was honored for his honesty. Brahma was rebuked, and the ketaki flower was never again offered to Shiva.",
+      "caps": "Vishnu was *honored. | Brahma was *rebuked."
+    },
+    {
+      "text": "The truth is worth more than winning. Follow for more stories.",
+      "caps": "The *truth is worth | more than *winning. | Follow for *more stories."
+    }
+  ]
+}
