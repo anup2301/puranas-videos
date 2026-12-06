@@ -14,5 +14,6 @@
 | 011 | Nilakantha: Shiva drinks the poison (first Purana Glow video) | Bhagavata, Canto 8 ch. 7 | on YouTube |
 | 012 | Shiva's wedding | Shiva Purana, Rudra Samhita | staged for 2026-12-03 9 PM |
 | 013 | The pillar of fire (Brahma, Vishnu, Shiva) | Shiva Purana, Vidyeshvara Samhita; Linga Purana | queued next |
+| 014 | Markandeya, Yama and Shiva as Kalantaka (the boy who hugged the linga) | Shaiva Puranic tradition and Tamil Shaiva hymns (Appar); exact Purana chapter not yet checked | queued after 013 |
 
-Ideas not yet written: Kama burnt by Shiva's third eye (Shiva Purana); Markandeya and Yama (Shiva/Linga Purana); Krishna and Kaliya remake; Hanuman and the Sun; Devi Mahatmya (Markandeya Purana); Varaha lifts the Earth (Varaha/Vishnu Purana); Jada Bharata (Bhagavata, Canto 5); Sudama (Bhagavata, Canto 10); Garuda stories (Garuda Purana); Skanda's birth (Skanda Purana). Figures not yet in the Glow kit: Krishna, Hanuman, Ganesha, Devi on her lion, serpents.
+Ideas not yet written: Kama burnt by Shiva's third eye (Shiva Purana); Krishna and Kaliya remake; Hanuman and the Sun; Devi Mahatmya (Markandeya Purana); Varaha lifts the Earth (Varaha/Vishnu Purana); Jada Bharata (Bhagavata, Canto 5); Sudama (Bhagavata, Canto 10); Garuda stories (Garuda Purana); Skanda's birth (Skanda Purana). Figures not yet in the Glow kit: Krishna, Hanuman, Ganesha, Devi on her lion, serpents.
