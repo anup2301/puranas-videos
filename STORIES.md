@@ -20,3 +20,4 @@ Update the Marker and YouTube columns after each day's post.
 | 011-nilakantha | The Night Shiva Drank the Poison That Could End the World (Purana Glow) | Bhagavata Canto 8 ch. 7 | ✅ completed | Facebook 2026-12-02, YouTube 2026-12-03 | Facebook 2026-12-02 | pending | https://raw.githubusercontent.com/anup2301/puranas-videos/main/media/latest-en.mp4 (while staged) |
 | 012-shiva-wedding | Shiva Rode a Bull to His Own Wedding (Purana Glow) | Shiva Purana, Rudra Samhita | ⬜ staged, uploads 2026-12-03 9 PM | - | pending | https://raw.githubusercontent.com/anup2301/puranas-videos/main/media/latest-en.mp4 (while staged) |
 | 013-pillar-of-fire | Two Gods Raced to the End of a Pillar of Fire (Purana Glow) | Shiva Purana, Vidyeshvara Samhita | ⬜ queued next | - | pending | not rendered yet |
+| 014-markandeya | Death Came for a 16-Year-Old Boy. He Hugged a Stone (Purana Glow) | Shaiva tradition of Shiva as Kalantaka | ⬜ queued after 013 | - | pending | not rendered yet |
