@@ -130,8 +130,8 @@ export function buildShots() {
   { const st = cut(2), wi = Wd('wise', 2) - st, fo = Wd('foolish', 2) - st, si = Wd('sixteen', 2) - st;
     add({ id: 'M03', at: st, cam: [540, 1000], zoom: 0.08, note: 'split picture: left a glowing wise boy with 16; right an old man with a long life',
       draw(lt, d, t) { K.scene({ t, mood: 'dusk', lamps: false, mountain: false }); ctx.save(); ctx.strokeStyle = 'rgba(246,226,170,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(540, 520); ctx.lineTo(540, 1300); ctx.stroke(); ctx.restore();
-        const a = fade(lt, wi - 0.2, wi + 0.8); ctx.save(); ctx.globalAlpha = a; K.halo(270, 1000, 400, 0.9, t); boy(270, 1330, 1.5, { pose: 'stand', glow: 0.7 }); ctx.restore(); bigText('16', 270, 700, 190, fade(lt, si - 0.2, si + 0.7)); bigText('YEARS', 270, 810, 40, fade(lt, si - 0.2, si + 0.7), '#EBD7A4');
-        const b = fade(lt, fo - 0.2, fo + 0.8); ctx.save(); ctx.globalAlpha = b * 0.9; boy(810, 1330, 1.5, { pose: 'stand', age: 'old', cloth: '#A39880' }); ctx.restore(); bigText('A LONG LIFE', 810, 760, 46, fade(lt, fo + 0.3, fo + 1.2), '#CDBF98'); K.leaves(t, { seed: 6 }); } });
+        const a = 0.3 + 0.7 * fade(lt, wi - 0.2, wi + 0.8); ctx.save(); ctx.globalAlpha = a; K.halo(270, 1000, 400, 0.9 * fade(lt, wi - 0.2, wi + 0.8), t); boy(270, 1330, 1.5, { pose: 'stand', glow: 0.7 }); ctx.restore(); bigText('16', 270, 700, 190, fade(lt, si - 0.2, si + 0.7)); bigText('YEARS', 270, 810, 40, fade(lt, si - 0.2, si + 0.7), '#EBD7A4');
+        const b = 0.3 + 0.7 * fade(lt, fo - 0.2, fo + 0.8); ctx.save(); ctx.globalAlpha = b * 0.9; boy(810, 1330, 1.5, { pose: 'stand', age: 'old', cloth: '#A39880' }); ctx.restore(); bigText('A LONG LIFE', 810, 760, 46, fade(lt, fo + 0.3, fo + 1.2), '#CDBF98'); K.leaves(t, { seed: 6 }); } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(st + wi, 'pop', { gain: 0.4 }); cue(st + fo, 'pop', { gain: 0.3 }); }
 
   // 4 · they chose the wise one; he grows up worshipping Shiva (a day passes)
@@ -158,8 +158,8 @@ export function buildShots() {
   { const st = cut(5), ya = Wd('Yama', 5) - st, co = Wd('Come', 5) - st;
     add({ id: 'M06', at: st, cam: [640, 900], zoom: 0.09, note: 'blood-red storm; Yama large on his buffalo, noose in hand; the boy and the linga small at the left',
       draw(lt, d, t) { K.scene({ t, mood: 'storm', lamps: true }); ctx.save(); ctx.fillStyle = `rgba(130,20,15,${0.2 + 0.08 * Math.sin(t * 3)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
-        linga(150, 1330, 0.5, { t }); boy(280, 1345, 0.6, { pose: 'kneel', dir: -1, eyes: 'closed' });
-        const e = fade(lt, ya - 0.2, ya + 0.9); yama(800 + (1 - e) * 120, 1330, 1.25, { dir: -1, t, glow: 0.8 * e }); K.leaves(t, { n: 10, seed: 9 }); } });
+        linga(130, 1330, 0.5, { t }); boy(255, 1345, 0.6, { pose: 'kneel', dir: -1, eyes: 'closed' });
+        const e = fade(lt, ya - 0.2, ya + 0.9); yama(790 + (1 - e) * 120, 1330, 1.1, { dir: -1, t, glow: 0.8 * e }); K.leaves(t, { n: 10, seed: 9 }); } });
     cue(st + ya, 'thud', { gain: 0.7 }); cue(st + co, 'tock', { gain: 0.6 }); }
 
   // 7 · Markandeya wraps his arms around the linga
@@ -196,7 +196,7 @@ export function buildShots() {
   { const st = cut(9), go = Wd('gods', 9) - st, ba = Wd('back', 9) - st, si = Wd('sixteen', 9) - st;
     add({ id: 'M10', at: st, cam: [540, 880], zoom: 0.08, note: 'gold heaven; Brahma on his swan, Vishnu on Garuda and Indra on Airavata bow to Shiva; Yama is raised up; the boy glows; tag SIXTEEN FOREVER',
       draw(lt, d, t) { K.heaven({ t, mood: 'gold', y: 1300 }); K.halo(540, 840, 640, 0.7, t); K.shiva({ x: 540, y: 1330, s: 0.78, pose: K.POSE.bless, glow: 0.5, bob: Math.sin(t * 1.2) * 3 });
-        const g = fade(lt, go - 0.2, go + 0.8); ctx.save(); ctx.globalAlpha = g; K.hamsa({ x: 190, y: 560 - (1 - g) * 40, s: 0.38, t }); K.garuda({ x: 900, y: 540 - (1 - g) * 40, s: 0.36, t, flap: 0.1, glow: 0.7 }); K.elephant({ x: 170, y: 1330, s: 0.45, dir: 1, walk: 0 }); ctx.restore();
+        const g = fade(lt, go - 0.2, go + 0.8); ctx.save(); ctx.globalAlpha = g; K.hamsa({ x: 190, y: 560 - (1 - g) * 40, s: 0.38, t }); K.garuda({ x: 900, y: 540 - (1 - g) * 40, s: 0.36, t, flap: 0.1, glow: 0.7 }); K.elephant({ x: 120, y: 1330, s: 0.38, dir: 1, walk: 0 }); ctx.restore();
         const u = eo(seg(lt, ba - 0.1, ba + 1.1)); ctx.save(); ctx.globalAlpha = 0.3 + 0.7 * u; K.halo(870, 1150, 300 * u, 0.7 * u, t); yama(870, 1345, 0.5, { dir: -1, t, rot: -(1 - u) * 0.9 }); ctx.restore();
         const s16 = fade(lt, si - 0.2, si + 0.8); boy(380, 1345, 0.85, { pose: 'kneel', dir: 1, eyes: 'closed', glow: 0.5 + 0.5 * s16 }); K.tag('SIXTEEN FOREVER', 540, 170, s16, 32); K.leaves(t, { seed: 12 }); } });
     cue(st + go, 'sparkle', { dur: 1.2, gain: 0.5 }); cue(st + ba, 'whoosh', { gain: 0.5 }); cue(st + si, 'sparkle', { dur: 1.2, gain: 0.7 }); }
