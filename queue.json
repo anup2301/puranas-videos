@@ -1,86 +1,21 @@
 {
  "publish_time_ist": "21:00",
  "stories": [
-  {
-   "id": "002-prahlada-2",
-   "status": "done",
-   "note": "Already posted by hand on 2026-11-09. Kept as the pipeline test story (use --story 002-prahlada-2 --dry-run)."
-  },
-  {
-   "id": "003-dhruva-1",
-   "status": "done",
-   "note": "The Boy Who Refused to Accept It - Part 1 of 2. Bhagavata Purana, Canto 4.",
-   "posted": "2026-11-20"
-  },
-  {
-   "id": "004-dhruva-2",
-   "status": "done",
-   "note": "What a Five-Year-Old Did to the Gods - Dhruva Part 2 of 2. Post the day AFTER Part 1 reaches Facebook/Instagram.",
-   "posted": "2026-11-21"
-  },
-  {
-   "id": "005-gajendra",
-   "status": "done",
-   "note": "The Elephant Who Stopped Pulling - Gajendra Moksha, single part. Bhagavata Purana, Canto 8.",
-   "posted": "2026-11-23"
-  },
-  {
-   "id": "006-vamana",
-   "status": "done",
-   "note": "Vamana and Bali - three steps of land. Bhagavata Purana, Canto 8, single part.",
-   "posted": "2026-11-26"
-  },
-  {
-   "id": "007-ajamila",
-   "status": "done",
-   "note": "Ajamila - the power of the holy name. Bhagavata Purana, Canto 6, single part.",
-   "posted": "2026-11-27"
-  },
-  {
-   "id": "008-samudra-manthan",
-   "status": "done",
-   "note": "Samudra Manthan - the poison before the nectar. Bhagavata Purana, Canto 8, single part. New look: varied camera angles and colourful backgrounds.",
-   "posted": "2026-11-28"
-  },
-  {
-   "id": "009-matsya",
-   "status": "done",
-   "note": "Matsya and Manu - the fish that kept growing. Bhagavata Purana, Canto 8, single part. New look.",
-   "posted": "2026-11-30"
-  },
-  {
-   "id": "010-kaliya",
-   "status": "done",
-   "note": "Krishna and Kaliya - the boy who danced on a poisonous serpent. Bhagavata Purana, Canto 10, single part. New look.",
-   "posted": "skipped (YouTube only; to be remade with Krishna in Purana Glow)"
-  },
-  {
-   "id": "011-nilakantha",
-   "status": "done",
-   "note": "The night Shiva drank the poison (Nilakantha). Bhagavata Purana, Canto 8. First video in the Purana Glow style.",
-   "posted": "2026-12-02"
-  },
-  {
-   "id": "012-shiva-wedding",
-   "status": "done",
-   "note": "The wedding of Shiva and Parvati. Shiva Purana, Rudra Samhita. Purana Glow.",
-   "posted": "2026-12-03 (YouTube via Make; Facebook/Instagram not posted)"
-  },
-  {
-   "id": "013-pillar-of-fire",
-   "status": "done",
-   "note": "Brahma, Vishnu and the pillar of fire (Shiva Purana, Vidyeshvara Samhita; Linga Purana). Purana Glow.",
-   "posted": "2026-12-05 (YouTube via Make; Facebook/Instagram not posted)"
-  },
-  {
-   "id": "014-markandeya",
-   "status": "done",
-   "note": "Markandeya, Yama and Shiva as Kalantaka (Shaiva Puranic tradition; chapter not yet checked). Purana Glow.",
-   "posted": "2026-12-07"
-  }
+  {"id": "002-prahlada-2", "status": "done", "note": "Already posted by hand on 2026-11-09."},
+  {"id": "003-dhruva-1", "status": "done", "posted": "2026-11-20"},
+  {"id": "004-dhruva-2", "status": "done", "posted": "2026-11-21"},
+  {"id": "005-gajendra", "status": "done", "note": "Made but never uploaded; owner decided to leave it."},
+  {"id": "006-vamana", "status": "done", "posted": "2026-11-26"},
+  {"id": "007-ajamila", "status": "done", "posted": "2026-11-27"},
+  {"id": "008-samudra-manthan", "status": "done", "posted": "2026-11-28"},
+  {"id": "009-matsya", "status": "done", "posted": "2026-11-30"},
+  {"id": "010-kaliya", "status": "done", "posted": "skipped (YouTube only; to be remade in Purana Glow with Krishna named)"},
+  {"id": "011-nilakantha", "status": "done", "posted": "2026-12-02"},
+  {"id": "012-shiva-wedding", "status": "done", "posted": "2026-12-03"},
+  {"id": "013-pillar-of-fire", "status": "done", "posted": "2026-12-05"},
+  {"id": "014-markandeya", "status": "done", "posted": "2026-12-07"},
+  {"id": "015-kama-burnt", "status": "pending", "note": "Kama burnt by Shiva's third eye. Shiva Purana, Rudra Samhita. Purana Glow. No music."}
  ],
- "languages": [
-  "en"
- ],
- "note_languages": "Hindi paused by the owner. Add 'hi' to languages to resume (story packages keep their Hindi files)."
+ "languages": ["en"],
+ "note_languages": "Hindi paused. Add 'hi' to languages to resume."
 }
