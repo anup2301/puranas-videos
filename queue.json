@@ -1,21 +1,80 @@
 {
  "publish_time_ist": "21:00",
  "stories": [
-  {"id": "002-prahlada-2", "status": "done", "note": "Already posted by hand on 2026-11-09."},
-  {"id": "003-dhruva-1", "status": "done", "posted": "2026-11-20"},
-  {"id": "004-dhruva-2", "status": "done", "posted": "2026-11-21"},
-  {"id": "005-gajendra", "status": "done", "note": "Made but never uploaded; owner decided to leave it."},
-  {"id": "006-vamana", "status": "done", "posted": "2026-11-26"},
-  {"id": "007-ajamila", "status": "done", "posted": "2026-11-27"},
-  {"id": "008-samudra-manthan", "status": "done", "posted": "2026-11-28"},
-  {"id": "009-matsya", "status": "done", "posted": "2026-11-30"},
-  {"id": "010-kaliya", "status": "done", "posted": "skipped (YouTube only; to be remade in Purana Glow with Krishna named)"},
-  {"id": "011-nilakantha", "status": "done", "posted": "2026-12-02"},
-  {"id": "012-shiva-wedding", "status": "done", "posted": "2026-12-03"},
-  {"id": "013-pillar-of-fire", "status": "done", "posted": "2026-12-05"},
-  {"id": "014-markandeya", "status": "done", "posted": "2026-12-07"},
-  {"id": "015-kama-burnt", "status": "pending", "note": "Kama burnt by Shiva's third eye. Shiva Purana, Rudra Samhita. Purana Glow. No music."}
+  {
+   "id": "002-prahlada-2",
+   "status": "done",
+   "note": "Already posted by hand on 2026-11-09."
+  },
+  {
+   "id": "003-dhruva-1",
+   "status": "done",
+   "posted": "2026-11-20"
+  },
+  {
+   "id": "004-dhruva-2",
+   "status": "done",
+   "posted": "2026-11-21"
+  },
+  {
+   "id": "005-gajendra",
+   "status": "done",
+   "note": "Made but never uploaded; owner decided to leave it."
+  },
+  {
+   "id": "006-vamana",
+   "status": "done",
+   "posted": "2026-11-26"
+  },
+  {
+   "id": "007-ajamila",
+   "status": "done",
+   "posted": "2026-11-27"
+  },
+  {
+   "id": "008-samudra-manthan",
+   "status": "done",
+   "posted": "2026-11-28"
+  },
+  {
+   "id": "009-matsya",
+   "status": "done",
+   "posted": "2026-11-30"
+  },
+  {
+   "id": "010-kaliya",
+   "status": "done",
+   "posted": "skipped (YouTube only; to be remade in Purana Glow with Krishna named)"
+  },
+  {
+   "id": "011-nilakantha",
+   "status": "done",
+   "posted": "2026-12-02"
+  },
+  {
+   "id": "012-shiva-wedding",
+   "status": "done",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "013-pillar-of-fire",
+   "status": "done",
+   "posted": "2026-12-05"
+  },
+  {
+   "id": "014-markandeya",
+   "status": "done",
+   "posted": "2026-12-07"
+  },
+  {
+   "id": "015-kama-burnt",
+   "status": "done",
+   "note": "Kama burnt by Shiva's third eye. Shiva Purana, Rudra Samhita. Purana Glow. No music.",
+   "posted": "2026-12-08"
+  }
  ],
- "languages": ["en"],
+ "languages": [
+  "en"
+ ],
  "note_languages": "Hindi paused. Add 'hi' to languages to resume."
 }
