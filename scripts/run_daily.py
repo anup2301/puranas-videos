@@ -49,7 +49,7 @@ def stage_media(story, files, post_date):
     media.mkdir()
     meta = {'id': story['id'], 'date': post_date}
     for lang, (mp4, png) in files.items():
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(mp4), '-c:v', 'libx264', '-preset', 'slow', '-crf', '32', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', str(media / f'latest-{lang}.mp4')], check=True); shutil.copy(png, media / f'thumb-{lang}.png')
+        _dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp4)], capture_output=True, text=True).stdout.strip() or 60); _mr = max(250, int((4_500_000 * 8 / _dur - 72_000) / 1000)); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(mp4), '-c:v', 'libx264', '-preset', 'slow', '-crf', '32', '-maxrate', f'{_mr}k', '-bufsize', f'{2 * _mr}k', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', str(media / f'latest-{lang}.mp4')], check=True); shutil.copy(png, media / f'thumb-{lang}.png')
         meta[lang] = {k: story[lang][k] for k in ('title', 'description', 'tags')}
         meta[lang]['video_url'] = f'{RAW}/media/latest-{lang}.mp4'; meta[lang]['thumbnail_url'] = f'{RAW}/media/thumb-{lang}.png'
     (media / 'latest.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1))
