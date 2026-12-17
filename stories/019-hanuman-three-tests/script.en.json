@@ -1,0 +1,67 @@
+{
+  "title": "Halfway Across the Ocean, the Sea Itself Tried to Stop Hanuman. Three Times.",
+  "voice": "bm_fable",
+  "speed": 0.66,
+  "lead": 0.6,
+  "outro": 1.0,
+  "gap": 0.5,
+  "music": "none",
+  "sources": [
+    "Valmiki Ramayana, Sundara Kanda, Sarga 1: Hanuman leaps from Mount Mahendra toward Lanka. Mainaka, the golden mountain whom Vayu had hidden in the ocean when Indra cut the mountains' wings, rises to offer him rest; Hanuman touches him and flies on. The gods send Surasa, mother of the nagas, to test him; she says no one may pass without entering her mouth; Hanuman grows and she widens her mouth, then he becomes tiny, enters and leaves, and Surasa blesses him. Simhika, a demoness of the sea, catches creatures by their shadows and seizes his; Hanuman enters her mouth and kills her. Retellings differ on the exact details of the Surasa episode, which some scholars see as a later addition."
+  ],
+  "lines": [
+    {
+      "text": "Hanuman was halfway across the ocean when the sea itself tried to stop him. Three times.",
+      "caps": "*Hanuman was halfway | across the *ocean | when the sea itself | tried to *stop him. | *Three times."
+    },
+    {
+      "text": "First, a golden mountain rose out of the waves and blocked his path. It was Mainaka, and he wasn't an enemy. He owed a debt to Hanuman's father.",
+      "caps": "*First, a golden mountain | rose out of the waves | and blocked his *path. | It was *Mainaka, | and he wasn't an *enemy. | He owed a *debt | to Hanuman's father."
+    },
+    {
+      "text": "Long ago, Indra had cut the wings off every mountain. Mainaka was about to be struck, but Vayu, the wind god, threw him into the sea and saved him.",
+      "caps": "*Long ago, Indra | had cut the *wings | off every mountain. | Mainaka was about to be struck, | but *Vayu, the wind god, | threw him into the *sea | and saved him.",
+      "gap": 0.7
+    },
+    {
+      "text": "So Mainaka only wanted to help. He begged Hanuman to rest on his peak. Hanuman touched the mountain gently, thanked him, and flew on. He had promised not to stop until he found Sita.",
+      "caps": "So Mainaka only wanted to *help. | He begged Hanuman | to *rest on his peak. | Hanuman touched the mountain gently, | *thanked him, and flew on. | He had promised not to *stop | until he found *Sita."
+    },
+    {
+      "text": "Then the water began to shake. A giant woman rose from the sea, her mouth as wide as the sky. This was Surasa, the mother of serpents, sent by the gods to test him.",
+      "caps": "Then the *water began to shake. | A *giant woman rose from the sea, | her mouth as wide as the sky. | This was *Surasa, | the mother of serpents, | sent by the gods to *test him.",
+      "gap": 0.8
+    },
+    {
+      "text": "She said: no one passes me without entering my mouth.",
+      "caps": "She said: | no one *passes me | without entering my *mouth.",
+      "gap": 0.9
+    },
+    {
+      "text": "Hanuman did not fight her. He grew bigger, and she opened her mouth wider. He grew again, and so did she.",
+      "caps": "Hanuman did not *fight her. | He *grew bigger, | and she opened her mouth wider. | He grew *again, | and so did she."
+    },
+    {
+      "text": "Then, in one breath, Hanuman became as small as a thumb. He slipped into her mouth, and out again, before she could close it.",
+      "caps": "Then, in one *breath, | Hanuman became as *small as a thumb. | He *slipped into her mouth, | and out again, | before she could *close it.",
+      "gap": 0.7
+    },
+    {
+      "text": "He bowed and said: I kept your word. I went into your mouth. Now let me go. Surasa smiled, and blessed him.",
+      "caps": "He *bowed and said: | I kept your *word. | I went into your mouth. | Now let me go. | *Surasa smiled, | and *blessed him."
+    },
+    {
+      "text": "The third one was no test. Simhika, a sea demoness, caught flying creatures by their shadows, and dragged them down. She grabbed Hanuman's shadow, and he couldn't move.",
+      "caps": "The *third one was no test. | *Simhika, a sea demoness, | caught flying creatures | by their *shadows, | and dragged them down. | She *grabbed Hanuman's shadow, | and he couldn't *move.",
+      "gap": 0.9
+    },
+    {
+      "text": "So he did it again. He grew huge, she opened her mouth to swallow him, and he shrank, slipped inside, and ended her. The sea went silent.",
+      "caps": "So he *did it again. | He grew *huge, | she opened her mouth to swallow him, | and he *shrank, slipped inside, | and *ended her. | The sea went *silent."
+    },
+    {
+      "text": "Three tests, three different answers: thanks for the mountain, cleverness for the serpent, and courage for the demon. And by morning, he could see the shore of Lanka.",
+      "caps": "*Three tests, | three different answers: | *thanks for the mountain, | *cleverness for the serpent, | and *courage for the demon. | And by *morning, | he could see the shore of *Lanka."
+    }
+  ]
+}
