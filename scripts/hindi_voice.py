@@ -18,7 +18,7 @@ VOICE = "Charon"
 SR = 24000
 STYLE = (
     "Warm, medium-low Hindi storyteller speaking naturally to one curious child. "
-    "Begin quietly, lift questions, pick up speed in the action, pause before a reveal. "
+    "Speak slowly and unhurried throughout. Begin quietly, lift questions, pause before a reveal. "
     "Clear consonants, gentle and reverent. Dry studio narration."
 )
 
