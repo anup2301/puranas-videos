@@ -32,9 +32,9 @@ jobs:
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
       - run: pip install numpy scipy
       - run: npm i --no-save playwright-core
-      - name: Check Hindi narration and caption timing offline
+      - name: Check Hindi narration and animation timing offline
         run: python -m unittest discover -s tests
-      - name: Render with Hindi narration and English captions
+      - name: Render with Hindi narration and no subtitles
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_TOKEN: ${{ github.event.inputs.mode == 'post' && secrets.FB_PAGE_TOKEN || '' }}

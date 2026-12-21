@@ -1,4 +1,4 @@
-> **Current narration settings** supersede the English-only notes below. Use [Hindi Katha](SETUP.md#hindi-narration) with Hindi `say`, English `text` and English `caps`. The `en` delivery path remains unchanged for Make.com. Always read the live queue for status.
+> **Current narration settings** supersede the English-only notes below. Use [Hindi Katha](SETUP.md#hindi-narration) with Hindi `say` and internal English `text` for timing. Keep subtitles off. The `en` delivery path remains unchanged for Make.com. Always read the live queue for status.
 
 # Puranas Shorts: Handoff (plain English)
 

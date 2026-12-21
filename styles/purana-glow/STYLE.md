@@ -19,26 +19,23 @@ Amber paper, cream highlights and deep plum shadows frame the characters. Use sa
 
 ## 3. Format
 
-- Render at **1080 × 1920, 30 fps**. Use **Hindi narration with English captions**. Write natural Hindi in `say` and its English translation in `text` for each cut. Gemini reads `say` in one continuous performance using the Charon voice. The renderer keeps the lead, outro, sound cues and selected music setting. Default to no background music.
+- Render at **1080 × 1920, 30 fps**. Use **Hindi narration without subtitles**. Write natural Hindi in `say` and its English translation in `text` for each cut. Gemini reads `say` in one continuous performance using the Charon voice. The renderer keeps the lead, outro, sound cues and selected music setting. Default to no background music.
 - Keep narration conversational and source-grounded. Identify the source, book and chapter in the script. Acknowledge variants when relevant. Treat scriptural figures with care.
 - The engine lives in [engine-glow](../../engine-glow). The daily build copies that directory, then installs the story's `script.en.json` and `shots.js`. Set `"style": "purana-glow"` in `story.json`. Only future renders pick up these changes.
 
-## 4. Captions
+## 4. Animation timing
 
-Write the caption words in English translation order, for example `"caps": "He *thought | it was a *fruit."`. Use two to four words per phrase with one `*` on the key word. Keep names together. Read the chunks aloud to catch awkward breaks. The renderer splits longer phrases and supplies missing emphasis.
-
-Cinzel Bold starts at 81 px and fits each line to 846 px. The caption is centred at (512, 1488) with a right-side allowance for player buttons. Ivory letters have a plum outline. The mint word lifts once near its estimated start. The project estimates shot boundaries from Hindi pauses and caption word times from line duration. Always listen to check the action against the voice.
+The spoken track uses `say`. Keep the English `text` in scene order so `Wd()` can locate the words that trigger movement and sound. The renderer ignores legacy `caps` fields. Let the illustration fill the frame. Short scene labels may identify characters or important details. Check the timing against the Hindi performance.
 
 ## 5. Engine map
 | file | gives you |
 |---|---|
-| `script.json` | title, lead, outro, music (`bed`·`none`·`audio/x.mp3`), sources, lines `{say, text, caps}` |
+| `script.json` | title, lead, outro, music (`bed`·`none`·`audio/x.mp3`), sources, lines `{say, text}` |
 | `src/shots.js` | **the per-video file**: the shot list + sound cues |
 | `src/core/kit.js` | scenery + figures + graphics (below) |
 | `src/core/lib.js` | `W H FPS`, palette `C`, `clamp lerp seg eo eio eob rnd`, `circle ell line poly vgrad rgrad rim fillRim` |
 | `src/core/timing.js` | `L(i)` line start, `Le(i)` line end, `Wd(word, line)` word start (throws if missing) |
-| `src/core/captions.js` | caption chunking + `drawCapLine` (also used by the style sheet) |
-| `src/main.js` | boot, opening settle, focus, adjustable dissolves, vignette + caption shade, `window.OP` for capture |
+| `src/main.js` | boot, opening settle, focus, adjustable dissolves, vignette, `window.OP` for capture |
 | `sheet.html` + `src/sheet.js` | the style sheet, drawn with the kit (from `engine-glow` run `node tools/capture.mjs stylesheet ../styles/purana-glow/style-sheet.png`) |
 | `tools/capture.mjs`, `tools/mix.py` | `check · cues · sheet · frames · video · preview` and the sound mix |
 
@@ -93,12 +90,10 @@ add({ id: 'S04', at: st, cam: [540, 800], zoom: 0.07,
 cue(st, 'whoosh', { gain: 0.5 }); cue(st + sh, 'sparkle', { dur: 1.2, gain: 0.6 });
 ```
 `cam` = the point the camera pushes toward; `zoom` = how much it pushes over the shot (0.05-0.1 here). Keep key figures between
-y 250 and 1400 so the caption (y 1450-1550) never covers a face. Sounds: `whoosh` (soft movement) · `sparkle` (a god appears) ·
+y 250 and 1400 to leave space for player controls. Sounds: `whoosh` (soft movement) · `sparkle` (a god appears) ·
 `thud` (arrival) · `slide` (something travels) · `pop` (a tag) · `tock` (a beat of silence). All are soft and rounded by design.
 
 ## 8. QA pitfalls we've hit (check these first)
-- Caption on a bright picture (golden sky, red skirt): keep the figure above y 1400 or use a darker mood; the built-in shade helps but is not magic.
 - Too many small figures (asuras) overlapping: 6 at s 1.45 reads better than 8 at s 1.1; keep gaps between them.
 - A figure cut off by the camera push: the camera zooms around `cam`, so keep side figures 100 px inside the frame edge.
 - If a dissolve leaves two faces on screen, shorten the transition or use a direct cut.
-- Two bright words in one caption chunk: exactly one `*` per chunk.

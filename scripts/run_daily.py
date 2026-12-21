@@ -6,7 +6,7 @@
   python scripts/run_daily.py --dry-run          render only (nothing is posted or committed)
   python scripts/run_daily.py --story ID --only en   render one specific story as a test
 
-One delivery slot ('en') for English captions and metadata. The spoken track is Hindi.
+One delivery slot ('en') for English metadata. The video has Hindi speech without subtitles.
 """
 import argparse, datetime as dt, json, os, shutil, subprocess, sys, time, urllib.request, urllib.parse
 from pathlib import Path
@@ -65,7 +65,7 @@ def stage_media(story, files, post_date):
     for lang, (mp4, png) in files.items():
         _dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp4)], capture_output=True, text=True).stdout.strip() or 60); _mr = max(250, int((4_500_000 * 8 / _dur - 72_000) / 1000)); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(mp4), '-c:v', 'libx264', '-preset', 'slow', '-crf', '32', '-maxrate', f'{_mr}k', '-bufsize', f'{2 * _mr}k', '-c:a', 'aac', '-b:a', '64k', '-metadata:s:a:0', 'language=hin', '-movflags', '+faststart', str(media / f'latest-{lang}.mp4')], check=True); shutil.copy(png, media / f'thumb-{lang}.png')
         meta[lang] = {k: story[lang][k] for k in ('title', 'description', 'tags')}
-        meta[lang].update(audio_language='hi', caption_language=lang)
+        meta[lang].update(audio_language='hi', caption_language=None)
         meta[lang]['video_url'] = f'{RAW}/media/latest-{lang}.mp4'; meta[lang]['thumbnail_url'] = f'{RAW}/media/thumb-{lang}.png'
     (media / 'latest.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     git('config', 'user.name', 'purana-bot'); git('config', 'user.email', 'purana-bot@users.noreply.github.com')
@@ -77,7 +77,9 @@ def staged():
     return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
 
 def staged_hindi(entry, meta):
-    return meta.get('id') == entry['id'] and meta.get('en', {}).get('audio_language') == 'hi'
+    slot = meta.get('en', {})
+    return (meta.get('id') == entry['id'] and slot.get('audio_language') == 'hi'
+            and slot.get('caption_language') is None)
 
 def next_post_date(after_posting):
     """The IST date Make.com will upload this video: tomorrow if staged after the day's posting or after 20:00 IST, else today (so a video staged in the afternoon is posted at 21:00 the same day)."""
@@ -93,10 +95,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=['auto', 'stage', 'post'], default='auto',
                     help='stage = render the next story and put it in media/ for Make.com; post = post the staged story to Facebook + Instagram NOW, mark it done, then stage the next one; auto = stage (and post only if repo variable POST_FROM_SCHEDULE is true)')
-    ap.add_argument('--story'); ap.add_argument('--only', choices=['en'], help='Caption/metadata slot. Narration is Hindi.'); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
+    ap.add_argument('--story'); ap.add_argument('--only', choices=['en'], help='Metadata slot. Narration is Hindi.'); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
     q = json.loads((ROOT / 'queue.json').read_text(encoding='utf-8')); langs = [a.only] if a.only else q.get('languages', ['en'])
     if langs != ['en'] or q.get('narration_language') != 'hi':
-        sys.exit("Expected one English caption slot and Hindi narration in queue.json.")
+        sys.exit("Expected one English metadata slot and Hindi narration in queue.json.")
     pending = [s for s in q['stories'] if s['status'] == 'pending']
     if a.story:   # dry-run / test of one specific story: render only
         entry = next((s for s in q['stories'] if s['id'] == a.story), None)
@@ -119,7 +121,7 @@ def main():
     if staged().get('id') == entry['id'] and staged().get('date') != today and os.environ.get('FORCE_POST') != 'true':
         print(f"nothing to post today: staged {entry['id']} is dated {staged().get('date')} and today is {today}. Skipping (one part per day)."); return
     if staged().get('id') == entry['id'] and not staged_hindi(entry, staged()):
-        sys.exit('Staged video predates Hindi narration. Run stage before posting.')
+        sys.exit('Staged video needs a new Hindi render without subtitles. Run stage before posting.')
     if staged().get('id') != entry['id']: print('not staged yet: rendering first'); prepare(entry, q, langs, after_posting=False)
     story = json.loads((ROOT / 'stories' / entry['id'] / 'story.json').read_text(encoding='utf-8')); meta = staged()
     if not staged_hindi(entry, meta): sys.exit('No matching Hindi render. Posting stopped.')

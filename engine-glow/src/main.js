@@ -1,8 +1,7 @@
-// Boot: fonts → script + timing → captions → shots. Then draw(t) renders film time t (pure function of t).
+// Boot: fonts → script + timing → shots. Then draw(t) renders film time t (pure function of t).
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
 import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
-import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 
 const cv = document.getElementById('cv');
@@ -28,9 +27,6 @@ function vignette() {
   const g = ctx.createRadialGradient(540, 930, 520, 540, 960, 1250);
   g.addColorStop(0, 'rgba(20,10,5,0)'); g.addColorStop(1, 'rgba(20,10,5,0.55)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // a soft dark shade under the caption zone so the gold letters read on any picture
-  const b = ctx.createLinearGradient(0, 1260, 0, 1640); b.addColorStop(0, 'rgba(24,13,8,0)'); b.addColorStop(1, 'rgba(24,13,8,0.66)');
-  ctx.fillStyle = b; ctx.fillRect(0, 1260, W, H - 1260);
 }
 // Composite complete frames. Kit primitives sometimes set their own globalAlpha.
 const outgoing = document.createElement('canvas');
@@ -59,7 +55,6 @@ function draw(t) {
   // The opening picture is visible even on frame zero.
   const fade = clamp((T.dur - t) / 0.4);
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
 }
 
 (async () => {
@@ -67,7 +62,6 @@ function draw(t) {
     await document.fonts.load('700 100px Cinzel');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
-    buildCaptions(script);
     const { shots, cues } = buildShots();
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
@@ -75,7 +69,6 @@ function draw(t) {
     OP.draw = draw;
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
-    OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
     OP.ready = true;
     // preview mode (not capture): play in real time, ?t=12.3 to hold a frame

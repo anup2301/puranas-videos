@@ -101,5 +101,5 @@
   "en"
  ],
  "narration_language": "hi",
- "note_languages": "One Hindi voiceover per story. The en slot carries English captions and metadata for Make.com."
+ "note_languages": "Hindi narration without subtitles. The en slot carries metadata for Make.com."
 }

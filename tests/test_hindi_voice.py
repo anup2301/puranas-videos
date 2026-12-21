@@ -31,7 +31,7 @@ def response(audio):
 
 
 class HindiKatha(unittest.TestCase):
-    def test_stories_have_one_hindi_track_and_english_captions(self):
+    def test_stories_have_hindi_and_animation_cues(self):
         queue = json.loads((ROOT / "queue.json").read_text(encoding="utf-8"))
         self.assertEqual(queue["languages"], ["en"])
         self.assertEqual(queue["narration_language"], "hi")
@@ -42,7 +42,6 @@ class HindiKatha(unittest.TestCase):
                 self.assertEqual(voice.transcript(lines).count("<short pause>"), len(lines)-1)
                 for row in lines:
                     self.assertRegex(row["text"], "[A-Za-z]")
-                    self.assertTrue(row["caps"].strip())
 
     @patch("urllib.request.urlopen")
     def test_one_take_and_english_word_anchors(self, send):
@@ -121,10 +120,13 @@ class HindiKatha(unittest.TestCase):
         self.assertIn("model lookup HTTP 403", output.call_args.args[0])
         self.assertNotIn("private", output.call_args.args[0])
 
-    def test_old_english_media_is_never_reused(self):
+    def test_old_english_or_subtitled_media_is_never_reused(self):
         entry = {"id": "017-hanuman-sun"}
         self.assertFalse(run_daily.staged_hindi(entry, dict(entry, en={})))
-        self.assertTrue(run_daily.staged_hindi(entry, dict(entry, en={"audio_language": "hi"})))
+        old = dict(entry, en={"audio_language": "hi", "caption_language": "en"})
+        self.assertFalse(run_daily.staged_hindi(entry, old))
+        current = dict(entry, en={"audio_language": "hi", "caption_language": None})
+        self.assertTrue(run_daily.staged_hindi(entry, current))
 
 
 if __name__ == "__main__":

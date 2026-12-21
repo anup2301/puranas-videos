@@ -1,4 +1,4 @@
-> **Current narration settings** supersede the voice plan below. [Hindi Katha](SETUP.md#hindi-narration) uses Gemini Charon with Hindi `say` and English `text` and `caps`. Check `queue.json` for the current story status.
+> **Current narration settings** supersede the voice plan below. [Hindi Katha](SETUP.md#hindi-narration) uses Gemini Charon with Hindi `say` and internal English `text` for timing. Keep subtitles off. Check `queue.json` for the current story status.
 
 # Handoff update, 2026-12-19 (read this together with HANDOFF.md)
 

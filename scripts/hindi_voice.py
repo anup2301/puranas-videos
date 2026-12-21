@@ -32,7 +32,7 @@ def transcript(lines):
         if not isinstance(say, str) or not re.search("[अ-ह]", say) or re.search("[a-zA-Z<>]", say):
             raise ValueError(f"Line {i} needs Hindi 'say' in Devanagari.")
         if not line.get("text", "").strip():
-            raise ValueError(f"Line {i} needs English caption text.")
+            raise ValueError(f"Line {i} needs 'text' for animation and sound timing.")
         parts.append(say.strip())
     text = "\n<short pause>\n".join(parts)
     if len(text) > 4000:
@@ -227,4 +227,4 @@ def narrate(work, key):
     data.mkdir(exist_ok=True)
     wavfile.write(data / "narration.wav", SR, (audio * (0.87 * 32767 / np.max(np.abs(audio)))).astype(np.int16))
     (data / "lines.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Hindi narration: {VOICE}, {duration:.2f}s, {len(lines)} cuts. English caption timings estimated.")
+    print(f"Hindi narration: {VOICE}, {duration:.2f}s, {len(lines)} cuts. Shot and sound timings estimated.")

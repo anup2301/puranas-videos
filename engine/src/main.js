@@ -1,8 +1,7 @@
-// Boot: fonts → script + timing → captions → shots. Then draw(t) renders film time t (pure function of t).
+// Boot: fonts → script + timing → shots. Then draw(t) renders film time t (pure function of t).
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
 import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
-import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 
 const cv = document.getElementById('cv');
@@ -27,7 +26,6 @@ function draw(t) {
   // fade from / to black on the first and last 0.25 s
   const fade = clamp((T.dur - t) / 0.35);
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
 }
 
 (async () => {
@@ -35,7 +33,6 @@ function draw(t) {
     await document.fonts.load('900 100px Inter'); await document.fonts.load('900 100px NotoDev','अ'); await document.fonts.load('800 100px NotoDev','अ');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
-    buildCaptions(script);
     const { shots, cues } = buildShots();
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
@@ -43,7 +40,6 @@ function draw(t) {
     OP.draw = draw;
     OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
-    OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
     OP.ready = true;
     // preview mode (not capture): play in real time, ?t=12.3 to hold a frame
