@@ -10,10 +10,16 @@ setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
 function drawShot(sh, lt, d, t) {
-  // camera: a very slow push across the shot (no punch-in: the mood is calm and sacred)
-  const drift = 1 + (sh.zoom ?? 0.05) * eio(clamp(lt / d));
+  // One gentle move for the shot, plus a tighter look at an optional story detail.
+  const enter = sh.at === 0 ? 0.05 * (1 - eo(clamp(lt / 0.62))) : 0;
+  const drift = 1 + enter + (sh.zoom ?? 0.05) * eio(clamp(lt / d));
   const [cx, cy] = sh.cam || [540, 900];
   ctx.save(); ctx.translate(cx, cy); ctx.scale(drift, drift); ctx.translate(-cx, -cy);
+  if (sh.focus) {
+    const { at, x, y, zoom = 0.16, hold = 0.7 } = sh.focus;
+    const f = eio(clamp((lt - at + 0.44) / 0.52)) * (1 - eio(clamp((lt - at - hold) / 0.62)));
+    ctx.translate(x, y); ctx.scale(1 + zoom*f, 1 + zoom*f); ctx.translate(-x, -y);
+  }
   sh.draw(lt, d, t);
   ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px'; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
@@ -26,24 +32,32 @@ function vignette() {
   const b = ctx.createLinearGradient(0, 1260, 0, 1640); b.addColorStop(0, 'rgba(24,13,8,0)'); b.addColorStop(1, 'rgba(24,13,8,0.66)');
   ctx.fillStyle = b; ctx.fillRect(0, 1260, W, H - 1260);
 }
-const DISSOLVE = 0.4;
+// Composite complete frames. Kit primitives sometimes set their own globalAlpha.
+const outgoing = document.createElement('canvas');
+outgoing.width = W; outgoing.height = H;
+const previous = outgoing.getContext('2d');
 function draw(t) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  // dissolve: the previous shot keeps running underneath while the new one fades in
-  if (i > 0 && lt < DISSOLVE) {
-    const pv = S[i - 1];
-    drawShot(pv, t - pv.at, sh.at - pv.at, t);
-    ctx.globalAlpha = eo(clamp(lt / DISSOLVE));
+  const transition = Math.min(sh.dissolve ?? 0.20, d / 3);
+  const blending = i > 0 && lt < transition;
+  if (blending) {
+    const pv = S[i - 1], span = sh.at - pv.at;
+    drawShot(pv, span, span, sh.at);
+    previous.drawImage(cv, 0, 0);
   }
   drawShot(sh, lt, d, t);
-  ctx.globalAlpha = 1;
+  if (blending) {
+    ctx.globalAlpha = 1 - eio(lt / transition);
+    ctx.drawImage(outgoing, 0, 0);
+    ctx.globalAlpha = 1;
+  }
   vignette();
-  // fade from / to black on the first and last 0.4 s
-  const fade = Math.min(clamp(t / 0.4), clamp((T.dur - t) / 0.6));
+  // The opening picture is visible even on frame zero.
+  const fade = clamp((T.dur - t) / 0.4);
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
 }

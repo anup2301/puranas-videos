@@ -37,9 +37,9 @@ export function buildShots() {
 
   // ── 4 · SHIVA, hero shot ──────────────────────────────────────────────────
   { const st = cut(3), sh = Wd('shiva', 3) - st;
-    add({ id: 'S04', at: st, cam: [540, 800], zoom: 0.07, note: 'Shiva stands in the glow; his halo blooms on "Shiva"',
+    add({ id: 'S04', at: st, cam: [540, 800], zoom: 0.07, focus: { at: sh, x: 540, y: 700, zoom: 0.06 }, note: 'Shiva stands in the glow; his halo blooms on "Shiva"',
       draw(lt, d, t) { K.scene({ t, mood: 'dusk' }); K.halo(540, 700, 520, fade(lt, sh - 0.2, sh + 0.7) * 0.7, t);
-        const a = fade(lt, 0.15, 0.9); ctx.save(); ctx.globalAlpha = a; K.shiva({ x: 540, y: lerp(1360, 1330, a), s: 1, pose: K.POSE.hold, bob: Math.sin(t * 1.2) * 3 }); ctx.restore(); K.leaves(t); } });
+        const a = fade(lt, 0.15, 0.9); ctx.save(); ctx.globalAlpha = a; K.shiva({ t, x: 540, y: lerp(1360, 1330, a), s: 1, pose: K.POSE.hold, bob: Math.sin(t * 1.2) * 3 }); ctx.restore(); K.glints(540, 640, 320, lt - sh); K.leaves(t); } });
     cue(st, 'whoosh', { gain: 0.5 }); cue(st + sh, 'sparkle', { dur: 1.2, gain: 0.6 }); cue(st + sh, 'thud', { gain: 0.3 }); }
 
   // ── 5 · "no chariot": a dark silhouette of Nandi walks in the mist ──────────
@@ -52,7 +52,7 @@ export function buildShots() {
   { const st = cut(5), nd = Wd('nandi', 5) - st;
     add({ id: 'S06', at: st, cam: [540, 900], zoom: 0.08, note: 'silhouette dissolves into colour on "Nandi": Shiva stands by his white bull',
       draw(lt, d, t) { K.scene({ t, mood: 'dusk' }); const a = fade(lt, nd - 0.25, nd + 0.6);
-        K.silhouette('#2A201C', () => K.nandi({ x: 690, y: 1330, s: 0.92, walk: 0, blanket: false })); ctx.save(); ctx.globalAlpha = a; K.nandi({ x: 690, y: 1330, s: 0.92, walk: 0 }); K.shiva({ x: 260, y: 1330, s: 0.76, pose: K.POSE.hip, staff: true }); ctx.restore(); K.leaves(t); } });
+        K.silhouette('#2A201C', () => K.nandi({ x: 690, y: 1330, s: 0.92, walk: 0, blanket: false })); ctx.save(); ctx.globalAlpha = a; K.nandi({ x: 690, y: 1330, s: 0.92, walk: 0 }); K.shiva({ t, x: 260, y: 1330, s: 0.76, pose: K.POSE.hip, staff: true }); ctx.restore(); K.leaves(t); } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(st + nd, 'sparkle', { dur: 1.0, gain: 0.6 }); }
 
   // ── 7 · the celebration: asuras and ganas dance under festival flags ────────
@@ -80,7 +80,7 @@ export function buildShots() {
   { const st = cut(9), lamps = Wd('lamps', 9) - st;
     add({ id: 'S10', at: st, cam: [540, 960], zoom: 0.1, note: 'night, Kailash glowing, Shiva and Parvati, rows of lamps light up on "lamps"',
       draw(lt, d, t) { K.scene({ t, mood: 'night', lamps: true }); K.rays(540, 300, t, 0.16, 7, 1600, 1.1);
-        K.shiva({ x: 330, y: 1330, s: 0.82, pose: K.POSE.hold, glow: 0.5 }); K.bride({ x: 760, y: 1330, s: 0.82, glow: 0.5 });
+        K.shiva({ t, x: 330, y: 1330, s: 0.82, pose: K.POSE.hold, glow: 0.5 }); K.bride({ x: 760, y: 1330, s: 0.82, glow: 0.5 });
         const la = fade(lt, lamps - 0.3, lamps + 1.2); ctx.save(); ctx.globalAlpha = la;
         [[1376, 1.2, 16], [1436, 1.6, 12], [1510, 2.1, 9]].forEach(([yy, sc, n], r) => K.diyas(yy, t + r, { n, x0: -10 + r * 20, x1: 1090 - r * 20, s: sc })); ctx.restore(); K.leaves(t, { n: 36, seed: 8 }); } });
     cue(st, 'whoosh', { gain: 0.4 }); cue(st + lamps, 'sparkle', { dur: 1.6, gain: 0.7 }); }

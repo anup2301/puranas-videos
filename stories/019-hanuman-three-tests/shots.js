@@ -10,40 +10,12 @@ function bigText(txt, x, y, size, a, col = '#F6CF6B') { ctx.save(); ctx.globalAl
 const flash = (a, col = '255,248,220') => { ctx.save(); ctx.fillStyle = `rgba(${col},${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 
 // ───────── Hanuman: a golden monkey child (adult = bigger, crowned, with a mace). origin = feet ─────────
-function hanuman(x, y, s = 1, { dir = 1, pose = 'sit', adult = false, eyes = 'open', glow: g = 0, rot = 0, mark = false, t = 0 } = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.translate(0, -90); ctx.rotate(rot); ctx.translate(0, 90);
-  if (g) glow(0, -110, 260, 0.55 * g);
-  const fur = '#D68B3B', furD = '#B06A28', face = '#EDB98C', red = '#C94A32', sw = Math.sin(t * 3) * 6;
-  ctx.beginPath(); ctx.moveTo(-26, -50); ctx.bezierCurveTo(-90, -60, -100, -150 + sw, -62, -190); ctx.strokeStyle = F(fur); ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.stroke();
-  [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.ellipse(sd * 17, -28, 14, 30, 0, 0, TAU); fillRim(F(furD), 0.4, 2.5); });
-  ctx.beginPath(); ctx.ellipse(0, -92, 38, 48, 0, 0, TAU); fillRim(F(fur), 0.5, 3);
-  if (pose === 'jump') [-1, 1].forEach((sd) => { limb(sd * 30, -112, sd * 62, -176, 17, fur); circle(sd * 64, -182, 11, F(face)); });
-  else if (pose === 'reach') { limb(30, -112, 78, -150, 17, fur); circle(82, -153, 11, F(face)); limb(-30, -112, -50, -70, 17, fur); }
-  else { [-1, 1].forEach((sd) => { limb(sd * 32, -112, sd * 40, -78, 17, fur); circle(sd * 38, -72, 10, F(face)); }); }
-  ell(0, -168, 41, 39, F(fur)); rim(0.4, 2.5);
-  [-1, 1].forEach((sd) => circle(sd * 42, -172, 12, F(face)));
-  ell(0, -158, 29, 27, F(face));
-  if (!K.S.sil) {
-    [-1, 1].forEach((sd) => { if (eyes === 'open') { ell(sd * 13, -170, 6, 7, '#FFF6E0'); circle(sd * 13, -169, 3.4, '#2A1408'); } else { ctx.beginPath(); ctx.arc(sd * 13, -172, 6, 0.2, Math.PI - 0.2); ctx.strokeStyle = '#2A1408'; ctx.lineWidth = 3; ctx.stroke(); } });
-    circle(-20, -152, 6, 'rgba(201,74,50,0.5)'); circle(20, -152, 6, 'rgba(201,74,50,0.5)');
-    ctx.beginPath(); ctx.arc(0, -150, 8, 0.2, Math.PI - 0.2); ctx.strokeStyle = '#6A2A1A'; ctx.lineWidth = 3; ctx.stroke();
-    if (mark) { line([[10, -136], [16, -146], [11, -146], [18, -158]], '#FFE9A0', 4); }
-  }
-  if (adult) { poly([[-30, -200], [30, -200], [24, -226], [8, -212], [0, -234], [-8, -212], [-24, -226]], F(C.gold)); line([[70, -70], [88, -270]], F('#8A6A3A'), 10); circle(90, -282, 26, F(C.goldDark)); }
-  ctx.restore();
-}
-function sunDisc(x, y, r, t, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; glow(x, y, r * 2.6, 0.7, '255,170,70'); const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r); g.addColorStop(0, '#FFF3B0'); g.addColorStop(0.55, '#FFB347'); g.addColorStop(1, '#E8602A'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r + Math.sin(t * 2) * 4, 0, TAU); ctx.fill(); ctx.restore();
-}
+const { hanuman, sunDisc } = K;
 function bolt(x1, y1, x2, y2, a, seed = 1) {
   const pts = [[x1, y1]]; for (let i = 1; i < 7; i++) pts.push([lerp(x1, x2, i / 7) + (rnd(i + seed) - 0.5) * 70, lerp(y1, y2, i / 7) + (rnd(i + seed + 9) - 0.5) * 40]); pts.push([x2, y2]);
   ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; [[26, 0.25], [12, 0.6], [5, 1]].forEach(([w, al]) => { ctx.strokeStyle = `rgba(255,236,150,${al * a})`; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.stroke(); }); ctx.restore();
 }
-function ocean(t, y0 = 1010, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; const g = ctx.createLinearGradient(0, y0, 0, 1500); g.addColorStop(0, '#3E7F8C'); g.addColorStop(1, '#0E2F3C'); ctx.fillStyle = g; ctx.fillRect(0, y0, W, 1500 - y0);
-  ctx.strokeStyle = 'rgba(255,240,200,0.28)'; ctx.lineWidth = 4; for (let i = 0; i < 9; i++) { const yy = y0 + 30 + i * 52; ctx.beginPath(); for (let k = 0; k <= 30; k++) { const px = (k / 30) * W, py = yy + Math.sin(k * 0.6 + t * 1.6 + i) * 8; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
-  ctx.restore();
-}
+const { ocean } = K;
 function lanka(x, y, s = 1, a = 1) {
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#1A1218';
   ctx.beginPath(); ctx.moveTo(-200, 0); ctx.lineTo(-200, -40); ctx.lineTo(-150, -70); ctx.lineTo(-90, -40); ctx.lineTo(-40, -120); ctx.lineTo(-20, -60); ctx.lineTo(30, -150); ctx.lineTo(60, -70); ctx.lineTo(110, -100); ctx.lineTo(150, -40); ctx.lineTo(200, -60); ctx.lineTo(200, 0); ctx.closePath(); ctx.fill();
@@ -106,10 +78,18 @@ export function buildShots() {
 
   // 1 · HOOK: halfway across the ocean, the sea itself tries to stop him, three times
   { const st = cut(0), oc = Wd('ocean', 0) - st, sp = Wd('stop', 0) - st, th = Wd('Three', 0) - st;
-    add({ id: 'T01', at: st, cam: [540, 960], zoom: 0.09, note: 'wide dusk sea; Hanuman small and golden flies over an endless ocean; waves rise like hands at stop; the three-test bar lights up at Three; tag THE SEA TRIED TO STOP HIM',
-      draw(lt, d, t) { sea(t, 'dusk', 1000); const fl = fade(lt, 0, 0.8); ctx.save(); ctx.globalAlpha = fl; fly(lerp(220, 620, eo(seg(lt, 0, d))), 930 + Math.sin(t * 2) * 12, 1.1, t); ctx.restore();
+    add({ id: 'T01', at: st, cam: [540, 960], zoom: 0.05, focus: {at:sp, x:550, y:810, zoom:0.1}, note: 'dusk sea; golden Hanuman flies over an endless ocean; waves rise like hands at stop; the three-test bar lights up at Three; tag THE SEA TRIED TO STOP HIM',
+      draw(lt, d, t) { sea(t, 'dusk', 1000);
+        const sail = eio(seg(lt, 0, sp));
+        const brake = eio(seg(lt, sp-0.28, sp+0.4));
+        const hx = 433 + sail*173 - brake*107;
+        const hy = 977 - sail*72 - brake*86 + Math.sin(3*t)*27;
+        const scale = lerp(2.47,1.58,sail);
+        K.updraft(hx,hy-200,t,(1-brake)*0.55);
+        fly(hx,hy,scale,t,{ rot:0.28-0.43*brake, look:1, expression:brake>0.3?'wonder':'smile' });
         const wv = fade(lt, sp - 0.2, sp + 0.8); ctx.save(); ctx.globalAlpha = 0.5 * wv; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(120 + i * 200, 1040); ctx.bezierCurveTo(140 + i * 200, 900 - wv * 140, 220 + i * 200, 900 - wv * 140, 240 + i * 200, 1040); ctx.fillStyle = '#7FB8C0'; ctx.fill(); } ctx.restore();
-        testBar(0, fade(lt, th - 0.3, th + 0.5)); K.tag('THE SEA TRIED TO STOP HIM', 540, 170, fade(lt, oc - 0.2, oc + 0.6), 26); K.leaves(t, { n: 6, seed: 3 }); } });
+        testBar(0, fade(lt, th - 0.3, th + 0.5));
+        for (let j=0; j<3; j++) K.glints(330+210*j,300,75,lt-th-j*0.17); K.tag('THE SEA TRIED TO STOP HIM', 540, 170, fade(lt, oc - 0.2, oc + 0.6), 26); K.leaves(t, { n: 6, seed: 3 }); } });
     cue(st + oc, 'whoosh', { gain: 0.5 }); cue(st + sp, 'thud', { gain: 0.6 }); cue(st + th, 'tock', { gain: 0.8 }); }
 
   // 2 · first test: a golden mountain rises and blocks his path; it is Mainaka
@@ -128,7 +108,7 @@ export function buildShots() {
         ctx.save(); ctx.globalAlpha = cutw * (1 - fade(lt, wi + 0.6, wi + 1.4)); for (let i = 0; i < 8; i++) { const k = (lt - wi) * 1.2; circle(130 + i * 100, 560 + k * 380 + rnd(i) * 80, 14 + rnd(i + 2) * 10, '#F3E9D2'); } ctx.restore();
         const bp = fade(lt, wi - 0.3, wi + 0.05) * (1 - fade(lt, wi + 0.3, wi + 0.8)); bolt(540, 60, 250, 640, 0.9 * bp, 5); bolt(540, 60, 840, 580, 0.9 * bp, 8);
         const fall = eo(seg(lt, va - 0.1, se + 0.9)); mainaka(540, lerp(520, 1180, fall), 0.7, { glowA: 0.5, wings: 0 }); swirls(540, lerp(420, 1000, fall), 520, fade(lt, va - 0.1, va + 0.5) * (1 - fade(lt, se + 0.8, se + 1.5)), t, 5);
-        ctx.save(); ctx.fillStyle = 'rgba(120,80,40,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore(); flash(0.5 * Math.max(0, 1 - Math.abs(lt - wi) * 5), '255,246,210'); K.tag('LONG AGO', 540, 170, fade(lt, 0, 0.5), 30); } });
+        ctx.save(); ctx.fillStyle = 'rgba(120,80,40,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore(); flash(0.23 * Math.max(0, 1 - Math.abs(lt - wi) * 5), '255,246,210'); K.tag('LONG AGO', 540, 170, fade(lt, 0, 0.5), 30); } });
     cue(st + wi, 'thud', { gain: 1.0 }); cue(st + va, 'whoosh', { gain: 0.7 }); cue(st + se, 'slide', { gain: 0.5, dur: 1.0 }); }
 
   // 4 · Mainaka only wanted to help; Hanuman touches him, thanks him, flies on
@@ -191,7 +171,7 @@ export function buildShots() {
     add({ id: 'T11', at: st, cam: [540, 980], zoom: 0.08, note: 'Hanuman swells huge, Simhika opens wide, Hanuman shrinks to a spark and flashes in; a white flash; then the sea turns calm and silent, dark with a single ripple',
       draw(lt, d, t) { sea(t, 'storm', 1100); const g = eo(seg(lt, hu - 0.1, hu + 0.8)), sh = eo(seg(lt, sk - 0.1, sk + 0.5)), dn = fade(lt, en, en + 0.8); const sc = lerp(1.0, 2.4, g) * lerp(1, 0.08, sh);
         ctx.save(); ctx.globalAlpha = 1 - dn; simhika(740, 1180, 1.25, { t, open: g * (1 - sh * 0.3) }); ctx.restore(); ocean(t, 1180, 1);
-        if (dn < 0.95) fly(lerp(420, 700, sh), lerp(860, 1000, sh) + 40 * sc, sc, t, { glow: 1.0 }); flash(0.8 * Math.max(0, 1 - Math.abs(lt - en) * 4), '255,246,210');
+        if (dn < 0.95) fly(lerp(420, 700, sh), lerp(860, 1000, sh) + 40 * sc, sc, t, { glow: 1.0 }); flash(0.27 * Math.max(0, 1 - Math.abs(lt - en) * 4), '255,246,210');
         const sl = fade(lt, si - 0.1, si + 0.9); ctx.save(); ctx.fillStyle = `rgba(4,6,14,${0.55 * sl})`; ctx.fillRect(0, 0, W, H); ctx.restore(); if (sl > 0) { ctx.save(); ctx.globalAlpha = sl; ctx.strokeStyle = 'rgba(200,230,240,0.5)'; ctx.lineWidth = 4; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(740, 1230, 60 + i * 60 + ((t * 40) % 60), 14 + i * 8, 0, 0, TAU); ctx.stroke(); } ctx.restore(); }
         testBar(3, 1); K.leaves(t, { n: 4, seed: 11 }); } });
     cue(st + hu, 'whoosh', { gain: 0.8 }); cue(st + sk, 'whoosh', { gain: 0.6 }); cue(st + en, 'thud', { gain: 1.0 }); cue(st + si, 'tock', { gain: 0.4 }); }

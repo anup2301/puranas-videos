@@ -1,78 +1,90 @@
-// Captions: soft gold serif small-caps (Cinzel) in the lower third, ONE brighter word per chunk, 2-5 words, no outline.
-// Each script line has "caps": "Radiance *everywhere. | Of all three *worlds"  ("|" = next caption, "*" = the bright word).
-// Without "caps", the line is chunked automatically (up to 4 words, the longest word is bright).
-// A chunk fades in (rising 14 px) 0.05 s before its first word and stays until the next chunk (or shortly after the line ends).
-import { ctx, C, clamp, lerp, seg, eo } from './lib.js';
+// Chunks use the script's spelling. Times come from the existing narration clock.
+import { ctx, clamp, eo } from './lib.js';
 import { T, lineWords } from './timing.js';
 
-export const CAP = { y: 1500, size: 64, maxW: 900 };
+export const CAP = { y: 1488, size: 81, maxW: 846 };
 let caps = [];
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']+/g, '');
 
-function autoChunks(text) {
-  const ws = text.split(/\s+/).filter(Boolean), out = [];
-  for (let i = 0; i < ws.length;) { const n = ws.length - i === 5 ? 3 : Math.min(4, ws.length - i); out.push(ws.slice(i, i + n)); i += n; }
-  return out.map((c) => { const k = c.reduce((b, w, j) => (w.replace(/[^A-Za-z]/g, '').length > c[b].replace(/[^A-Za-z]/g, '').length ? j : b), 0); return c.map((w, j) => (j === k ? '*' + w : w)).join(' '); });
+// Keep a final pair together. Split very long phrases without losing the authored emphasis.
+const functionWords = new Set("a an the to by of as it in and was were is but or so for his he on she at that with from".split(" "));
+function importance(word) {
+  const key = norm(word);
+  return functionWords.has(key) ? 0 : key.length;
+}
+function phrases(chunk) {
+  const words = chunk.trim().split(/\s+/).filter(Boolean), parts = [];
+  while (words.length) {
+    let n = Math.min(4, words.length);
+    if (words.length === 5) n = 3;
+    while (n > 2 && words.slice(0,n).join(' ').length > 22) n--;
+    const part = words.splice(0, n);
+    let hi = part.findIndex(w => w.startsWith('*'));
+    if (hi < 0) hi = part.reduce((a,w,k) => importance(w) > importance(part[a]) ? k : a, 0);
+    parts.push(part.map((w,k) => ({ txt: w.replace(/^\*/, ''), hi: k === hi })));
+  }
+  return parts;
 }
 
 export function buildCaptions(script) {
   caps = [];
-  script.lines.forEach((ln, i) => {
-    const chunks = (ln.caps ? ln.caps.split('|') : autoChunks(ln.text)).map((s) => s.trim()).filter(Boolean);
-    const ws = lineWords(i); if (!ws.length) return;
-    const counts = chunks.map((c) => c.split(/\s+/).length), N = counts.reduce((a, b) => a + b, 0);
-    const nm = (w) => String(w).toLowerCase().replace(/[^a-z0-9']+/g, '');
-    let acc = 0, from = 0;
-    chunks.forEach((c, j) => {
-      const first = nm(c.split(/\s+/)[0].replace('*', ''));
-      let idx = j === 0 ? 0 : ws.findIndex((w, k) => k > from && first && (nm(w.w) === first || (first.length > 2 && nm(w.w).startsWith(first))));
-      if (idx < 0) idx = Math.max(from + (j ? 1 : 0), Math.min(ws.length - 1, Math.round(acc * ws.length / N)));
-      acc += counts[j]; from = idx;
-      caps.push({ line: i, s: ws[idx].s - 0.05, words: c.split(/\s+/).map((w) => ({ txt: w.replace('*', ''), hi: w.startsWith('*') })) });
-    });
+  script.lines.forEach((line, i) => {
+    const spoken = lineWords(i);
+    if (!spoken.length) return;
+    const chunks = (line.caps || line.text).split('|').flatMap(phrases);
+    let cursor = 0;
+    for (const words of chunks) {
+      const first = norm(words[0].txt);
+      const match = spoken.findIndex((w,k) => k >= cursor && first && norm(w.w) === first);
+      const idx = Math.min(spoken.length - 1, match >= cursor && match <= cursor+1 ? match : cursor);
+      const hi = Math.min(spoken.length - 1, idx + words.findIndex(w => w.hi));
+      caps.push({ line: i, words, s: Math.max(0,spoken[idx].s - 0.055), accent: spoken[hi].s });
+      cursor = idx + words.length;
+    }
   });
-  caps.forEach((c, k) => {
-    const next = caps[k + 1], lineEnd = T.lines[c.line].end;
-    c.e = next ? (next.s - lineEnd > 0.7 && next.line !== c.line ? lineEnd + 0.35 : next.s) : T.dur;
+  caps.forEach((c,k) => {
+    const next = caps[k+1], end = T.lines[c.line].end;
+    c.e = next ? (next.s - end > 0.7 && next.line !== c.line ? end + 0.35 : next.s) : T.dur;
   });
   return caps;
 }
 export const captionList = () => caps;
 
-/** draw one word in "small caps": big first letter, the rest smaller capitals; returns its width */
-function smallCaps(txt, x, y, size, fill, measureOnly) {
-  const big = `700 ${size}px Cinzel`, small = `700 ${size * 0.78}px Cinzel`;
-  let cx = x;
-  [...txt].forEach((ch, k) => {
-    const isBig = k === 0 || !/[a-z]/.test(ch) && /[A-Z]/.test(ch);
-    ctx.font = isBig ? big : small;
-    const g = ch.toUpperCase();
-    if (!measureOnly) ctx.fillText(g, cx, y);
-    cx += ctx.measureText(g).width;
-  });
-  return cx - x;
-}
-
-/** draw a caption line centred at (x, y); words = [{ txt, hi }] */
-export function drawCapLine(words, x, y, size = CAP.size, alpha = 1, maxW = CAP.maxW) {
-  ctx.save(); ctx.letterSpacing = `${size * 0.05}px`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  const sp = size * 0.42;
-  const wd = words.map((w) => smallCaps(w.txt, 0, 0, size, '#000', true));
-  const total = wd.reduce((a, b) => a + b, 0) + sp * (words.length - 1), fit = Math.min(1, maxW / total);
-  ctx.translate(x, y); ctx.scale(fit, fit);
-  let cx = -total / 2;
-  words.forEach((w, k) => {
-    ctx.shadowColor = 'rgba(20,10,5,0.65)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = w.hi ? '#F6CF6B' : '#E8D5A6';
-    if (w.hi) { ctx.save(); ctx.shadowColor = 'rgba(255,190,80,0.55)'; ctx.shadowBlur = 26; smallCaps(w.txt, cx, 0, size, ctx.fillStyle); ctx.restore(); }
-    smallCaps(w.txt, cx, 0, size, ctx.fillStyle);
-    cx += wd[k] + sp;
+export function drawCapLine(words, x, y, size = CAP.size, alpha = 1, maxW = CAP.maxW, pulse = 0) {
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.font = `700 ${size}px Cinzel`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  const space = 0.32 * size;
+  const widths = words.map(w => ctx.measureText(w.txt).width);
+  const total = widths.reduce((a,b) => a+b, 0) + space * (words.length-1);
+  const fit = Math.min(1, maxW / total);
+  ctx.translate(x,y); ctx.scale(fit,fit);
+  let start = -total/2;
+  words.forEach(({txt,hi}, k) => {
+    ctx.save();
+    ctx.translate(start + widths[k]/2, hi ? -pulse*7 : 0);
+    // A vertical lift preserves spacing in four-word phrases.
+    if (hi) ctx.scale(1, 1+0.07*pulse);
+    ctx.shadowColor = 'rgba(21,8,13,0.82)';
+    ctx.shadowBlur = 9; ctx.shadowOffsetY = 5;
+    ctx.strokeStyle = '#311B25'; ctx.lineWidth = size*0.115;
+    ctx.strokeText(txt,0,0);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = hi ? '#78F2DE' : '#FFF5D3';
+    ctx.fillText(txt,0,0);
+    ctx.restore();
+    start += widths[k] + space;
   });
   ctx.restore();
 }
 
 export function drawCaption(t) {
-  const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
-  const lt = t - c.s, a = eo(seg(lt, 0, 0.28));
-  drawCapLine(c.words, 540, CAP.y + (1 - a) * 14, CAP.size, a);
+  const c = caps.find(row => t >= row.s && t < row.e);
+  if (!c) return;
+  const entry = eo(clamp((t-c.s)/0.14));
+  const pulse = Math.sin(Math.PI * clamp((t-c.accent+0.045)/0.31));
+  drawCapLine(c.words, 512, CAP.y + 18*(1-entry), CAP.size, 0.7+0.3*entry, CAP.maxW, pulse);
 }

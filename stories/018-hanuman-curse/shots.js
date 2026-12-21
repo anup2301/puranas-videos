@@ -40,31 +40,7 @@ function boy(x, y, s = 1, { pose = 'stand', dir = 1, glow: g = 0, age = 'boy', c
 }
 
 // ───────── Hanuman: a golden monkey child (adult = bigger, crowned, with a mace). origin = feet ─────────
-function hanuman(x, y, s = 1, { dir = 1, pose = 'sit', adult = false, eyes = 'open', glow: g = 0, rot = 0, mark = false, t = 0 } = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.translate(0, -90); ctx.rotate(rot); ctx.translate(0, 90);
-  if (g) glow(0, -110, 260, 0.55 * g);
-  const fur = '#D68B3B', furD = '#B06A28', face = '#EDB98C', red = '#C94A32', sw = Math.sin(t * 3) * 6;
-  ctx.beginPath(); ctx.moveTo(-26, -50); ctx.bezierCurveTo(-90, -60, -100, -150 + sw, -62, -190); ctx.strokeStyle = F(fur); ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.stroke();
-  [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.ellipse(sd * 17, -28, 14, 30, 0, 0, TAU); fillRim(F(furD), 0.4, 2.5); });
-  ctx.beginPath(); ctx.ellipse(0, -92, 38, 48, 0, 0, TAU); fillRim(F(fur), 0.5, 3);
-  if (pose === 'jump') [-1, 1].forEach((sd) => { limb(sd * 30, -112, sd * 62, -176, 17, fur); circle(sd * 64, -182, 11, F(face)); });
-  else if (pose === 'reach') { limb(30, -112, 78, -150, 17, fur); circle(82, -153, 11, F(face)); limb(-30, -112, -50, -70, 17, fur); }
-  else { [-1, 1].forEach((sd) => { limb(sd * 32, -112, sd * 40, -78, 17, fur); circle(sd * 38, -72, 10, F(face)); }); }
-  ell(0, -168, 41, 39, F(fur)); rim(0.4, 2.5);
-  [-1, 1].forEach((sd) => circle(sd * 42, -172, 12, F(face)));
-  ell(0, -158, 29, 27, F(face));
-  if (!K.S.sil) {
-    [-1, 1].forEach((sd) => { if (eyes === 'open') { ell(sd * 13, -170, 6, 7, '#FFF6E0'); circle(sd * 13, -169, 3.4, '#2A1408'); } else { ctx.beginPath(); ctx.arc(sd * 13, -172, 6, 0.2, Math.PI - 0.2); ctx.strokeStyle = '#2A1408'; ctx.lineWidth = 3; ctx.stroke(); } });
-    circle(-20, -152, 6, 'rgba(201,74,50,0.5)'); circle(20, -152, 6, 'rgba(201,74,50,0.5)');
-    ctx.beginPath(); ctx.arc(0, -150, 8, 0.2, Math.PI - 0.2); ctx.strokeStyle = '#6A2A1A'; ctx.lineWidth = 3; ctx.stroke();
-    if (mark) { line([[10, -136], [16, -146], [11, -146], [18, -158]], '#FFE9A0', 4); }
-  }
-  if (adult) { poly([[-30, -200], [30, -200], [24, -226], [8, -212], [0, -234], [-8, -212], [-24, -226]], F(C.gold)); line([[70, -70], [88, -270]], F('#8A6A3A'), 10); circle(90, -282, 26, F(C.goldDark)); }
-  ctx.restore();
-}
-function sunDisc(x, y, r, t, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; glow(x, y, r * 2.6, 0.7, '255,170,70'); const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r); g.addColorStop(0, '#FFF3B0'); g.addColorStop(0.55, '#FFB347'); g.addColorStop(1, '#E8602A'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r + Math.sin(t * 2) * 4, 0, TAU); ctx.fill(); ctx.restore();
-}
+const { hanuman, sunDisc } = K;
 function bolt(x1, y1, x2, y2, a, seed = 1) {
   const pts = [[x1, y1]]; for (let i = 1; i < 7; i++) pts.push([lerp(x1, x2, i / 7) + (rnd(i + seed) - 0.5) * 70, lerp(y1, y2, i / 7) + (rnd(i + seed + 9) - 0.5) * 40]); pts.push([x2, y2]);
   ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; [[26, 0.25], [12, 0.6], [5, 1]].forEach(([w, al]) => { ctx.strokeStyle = `rgba(255,236,150,${al * a})`; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.stroke(); }); ctx.restore();
@@ -87,11 +63,7 @@ function jambavan(x, y, s = 1, { dir = 1, t = 0, glow: g = 0 } = {}) {
   if (!K.S.sil) { [-1, 1].forEach((sd) => { ell(sd * 18, -272, 6, 6, '#FFF6E0'); circle(sd * 18, -272, 3, '#1A0F08'); }); circle(0, -250, 7, '#1A0F08'); }
   ctx.restore();
 }
-function ocean(t, y0 = 1010, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; const g = ctx.createLinearGradient(0, y0, 0, 1500); g.addColorStop(0, '#3E7F8C'); g.addColorStop(1, '#0E2F3C'); ctx.fillStyle = g; ctx.fillRect(0, y0, W, 1500 - y0);
-  ctx.strokeStyle = 'rgba(255,240,200,0.28)'; ctx.lineWidth = 4; for (let i = 0; i < 9; i++) { const yy = y0 + 30 + i * 52; ctx.beginPath(); for (let k = 0; k <= 30; k++) { const px = (k / 30) * W, py = yy + Math.sin(k * 0.6 + t * 1.6 + i) * 8; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
-  ctx.restore();
-}
+const { ocean } = K;
 function lanka(x, y, s = 1, a = 1) {
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#1A1218';
   ctx.beginPath(); ctx.moveTo(-200, 0); ctx.lineTo(-200, -40); ctx.lineTo(-150, -70); ctx.lineTo(-90, -40); ctx.lineTo(-40, -120); ctx.lineTo(-20, -60); ctx.lineTo(30, -150); ctx.lineTo(60, -70); ctx.lineTo(110, -100); ctx.lineTo(150, -40); ctx.lineTo(200, -60); ctx.lineTo(200, 0); ctx.closePath(); ctx.fill();
@@ -109,7 +81,7 @@ export function buildShots() {
   { const st = cut(0), sw = Wd('strongest', 0) - st, kn = Wd('know', 0) - st, cu = Wd('curse', 0) - st;
     add({ id: 'C01', at: st, cam: [540, 980], zoom: 0.09, note: 'ocean shore at dawn; a huge faint ghost of Hanuman leaping over the sea; the real Hanuman sits small and hunched, looking at his own hands; a ? appears at know; tag HE DID NOT KNOW HIS OWN STRENGTH',
       draw(lt, d, t) { K.scene({ t, mood: 'dawn', lamps: false, mountain: false }); ocean(t, 1060); const gh = fade(lt, sw - 0.1, sw + 0.9); ctx.save(); ctx.globalAlpha = 0.28 * gh; hanuman(620, 980, 4.2, { pose: 'jump', adult: true, rot: -0.5, t, glow: 0.6 }); ctx.restore();
-        hanuman(330, 1345, 1.5, { pose: 'sit', adult: true, eyes: 'open', t }); bigText('?', 700, 470, 280, fade(lt, kn - 0.1, kn + 0.6));
+        hanuman(379, 1290, 2.13, { pose:'sit', adult:true, expression:'worried', look:0.8, lift:gh, tilt:-0.15*gh, t }); bigText('?', 700, 470, 280, fade(lt, kn - 0.1, kn + 0.6));
         const dk = fade(lt, cu - 0.1, cu + 0.9); ctx.save(); ctx.fillStyle = `rgba(20,10,30,${0.3 * dk})`; ctx.fillRect(0, 0, W, H); ctx.restore();
         K.tag('HE DID NOT KNOW HIS OWN STRENGTH', 540, 170, fade(lt, sw - 0.2, sw + 0.6), 24); K.leaves(t, { n: 8, seed: 3 }); } });
     cue(st + sw, 'pop', { gain: 0.4 }); cue(st + kn, 'tock', { gain: 0.6 }); cue(st + cu, 'thud', { gain: 0.6 }); }
@@ -138,7 +110,7 @@ export function buildShots() {
     add({ id: 'C04', at: st, cam: [540, 1000], zoom: 0.08, note: 'two sages hold up hands to stop him; his father Kesari points a finger in warning; baby Hanuman sits, arms crossed, looking away',
       draw(lt, d, t) { forest(t, 'dusk'); const sp = fade(lt, as - 0.1, as + 0.6); ctx.save(); ctx.globalAlpha = sp; boy(200, 1360, 1.35, { age: 'old', cloth: '#E8B060', dir: 1, pose: 'stand' }); ctx.restore();
         const kp = fade(lt, ke - 0.2, ke + 0.6); ctx.save(); ctx.globalAlpha = kp; boy(840, 1360, 1.5, { age: 'adult', cloth: '#8A7A4A', dir: -1, pose: 'stand' }); ctx.restore();
-        hanuman(520, 1345, 1.5, { pose: 'sit', dir: li > 0 && lt > li ? -1 : -1, t, eyes: 'closed' }); const nl = fade(lt, li - 0.1, li + 0.5); ctx.save(); ctx.globalAlpha = nl; ctx.strokeStyle = '#E8DCC0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(470, 1050); ctx.lineTo(600, 1130); ctx.moveTo(600, 1050); ctx.lineTo(470, 1130); ctx.stroke(); ctx.restore();
+        hanuman(520, 1345, 1.5, { pose: 'sit', dir:-1, t, tilt:0.2*fade(lt,li,li+0.4), eyes:'closed' }); const nl = fade(lt, li - 0.1, li + 0.5); ctx.save(); ctx.globalAlpha = nl; ctx.strokeStyle = '#E8DCC0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(470, 1050); ctx.lineTo(600, 1130); ctx.moveTo(600, 1050); ctx.lineTo(470, 1130); ctx.stroke(); ctx.restore();
         K.tag('EVEN HIS FATHER WARNED HIM', 540, 170, fade(lt, ke - 0.1, ke + 0.6), 26); K.leaves(t, { n: 6, seed: 6 }); } });
     cue(st + as, 'pop', { gain: 0.4 }); cue(st + ke, 'pop', { gain: 0.4 }); cue(st + li, 'tock', { gain: 0.7 }); }
 

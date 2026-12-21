@@ -2,7 +2,13 @@
 // (Shiva, Vishnu, Garuda, Nandi, Airavata, Hamsa, asuras, a veiled bride) + small graphics. All drawn in code, flat shapes with
 // soft cloud gradients and a thin cream "glow rim" on every edge. Everything is a pure function of time (no state between frames).
 import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU, circle, ell, line, poly, vgrad, rgrad, rim, fillRim } from './lib.js';
+import { paperSky } from './storybook.js';
+import { drawHanuman } from './hanuman.js';
 export { C };
+export { sunDisc, glints, updraft, ocean } from './storybook.js';
+export function hanuman(x, y, s = 1, options = {}) {
+  drawHanuman(x, y, s, options, S.sil);
+}
 
 const wrap = (v, m) => ((v % m) + m) % m;
 const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
@@ -13,11 +19,11 @@ export function silhouette(color, fn) { const o = S.sil; S.sil = color; try { fn
 
 // ══════════════════════════ SKY ══════════════════════════
 export const MOODS = {
-  dusk:  { sky: [[0, '#4F3C30'], [0.30, '#8A6648'], [0.55, '#C9A06A'], [0.75, '#E7CB92'], [1, '#9C7A5C']], cloud: ['#DDBE8E', '#9C7A5C', '#5E4838', '#6E5760'], glow: 'rgba(255,238,190,0.55)' },
-  dawn:  { sky: [[0, '#A9835A'], [0.35, '#D9B77C'], [0.6, '#F0DAA2'], [1, '#C9A06A']], cloud: ['#F2E0B4', '#CBA574', '#8A6648', '#9A7C6E'], glow: 'rgba(255,248,215,0.7)' },
+  dusk:  { sky: [[0, '#553252'], [0.30, '#A95547'], [0.55, '#F19C59'], [0.75, '#E7CB92'], [1, '#9C7A5C']], cloud: ['#DDBE8E', '#9C7A5C', '#5E4838', '#6E5760'], glow: 'rgba(255,238,190,0.55)' },
+  dawn:  { sky: [[0, '#9F5279'], [0.35, '#F0A165'], [0.6, '#FFE49D'], [1, '#F19C59']], cloud: ['#F2E0B4', '#CBA574', '#A95547', '#9A7C6E'], glow: 'rgba(255,248,215,0.7)' },
   gold:  { sky: [[0, '#B98F58'], [0.3, '#DDB873'], [0.55, '#F2DEA8'], [1, '#D9B57A']], cloud: ['#F7EAC6', '#D6B684', '#A8855E', '#B79A86'], glow: 'rgba(255,250,225,0.8)' },
-  night: { sky: [[0, '#140D14'], [0.35, '#2B1D26'], [0.7, '#5A3E3E'], [1, '#2B1D1A']], cloud: ['#7A5C54', '#4A3640', '#2C2029', '#3A2C3A'], glow: 'rgba(255,200,140,0.22)' },
-  storm: { sky: [[0, '#2A2024'], [0.4, '#52424A'], [0.7, '#8A6C5E'], [1, '#4A3A34']], cloud: ['#8A7468', '#5E4C54', '#3A2E36', '#4A3A44'], glow: 'rgba(255,214,160,0.25)' },
+  night: { sky: [[0, '#121534'], [0.35, '#302559'], [0.7, '#5A3E3E'], [1, '#2B1D1A']], cloud: ['#7A5C54', '#4A3640', '#2C2029', '#3A2C3A'], glow: 'rgba(255,200,140,0.22)' },
+  storm: { sky: [[0, '#25244B'], [0.4, '#494277'], [0.7, '#AC697B'], [1, '#4A3A34']], cloud: ['#8A7468', '#5E4C54', '#3A2E36', '#4A3A44'], glow: 'rgba(255,214,160,0.25)' },
 };
 export function sky(mood = 'dusk') {
   const m = MOODS[mood] || MOODS.dusk;
@@ -108,10 +114,10 @@ export function bunting(y = 520, sag = 50, t = 0, { count = 18, x0 = -30, x1 = 1
 export function leaves(t = 0, { n = 26, seed = 1, motes = 18 } = {}) {
   const cols = [C.leafOr, C.leafRed, C.leafGold];
   for (let i = 0; i < n; i++) {
-    const sp = 14 + rnd(seed * 3 + i) * 22, y = wrap(rnd(seed * 7 + i * 3) * (H + 300) + t * sp, H + 300) - 150;
+    const sp = 24 + rnd(seed * 3 + i) * 51, y = wrap(rnd(seed * 7 + i * 3) * (H + 300) + t * sp, H + 300) - 150;
     const x = rnd(seed * 11 + i * 5) * W + Math.sin(t * (0.5 + rnd(i) * 0.6) + i) * 50, a = t * (1 + rnd(i * 2)) + i;
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(a * 1.3)));
-    ell(0, 0, 9 + rnd(i * 9) * 6, 4.5, cols[i % 3]); ctx.restore();
+    ell(0, 0, 11 + rnd(i * 9) * 8, 5.5, cols[i % 3]); line([[-10,0],[8,0]], C.goldLight, 1.1); ctx.restore();
   }
   for (let i = 0; i < motes; i++) { const x = rnd(seed * 19 + i) * W, y = wrap(rnd(seed * 23 + i * 2) * H - t * (8 + rnd(i) * 10), H), a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2 + i * 3));
     circle(x, y, 1.6 + rnd(i * 4) * 1.6, `rgba(255,240,200,${a})`); }
@@ -120,6 +126,7 @@ export function leaves(t = 0, { n = 26, seed = 1, motes = 18 } = {}) {
 export function scene({ t = 0, mood = 'dusk', mountain = true, ground: gr = true, lamps = true, flags = false, peak = [540, 270], base = 930, width = 940, groundY = 1330 } = {}) {
   sky(mood); bloom(peak[0], peak[1] + 160, 760, mood);
   cloudBand(190, 200, t, { seed: 2, speed: 5, tone: 2, alpha: 0.7, mood }); cloudBand(430, 170, t, { seed: 5, speed: 4, tone: 3, alpha: 0.55, mood });
+  paperSky(t, mood);
   if (mountain) {
     kailash(peak[0], peak[1], base, width);
     ridge(base - 40, 150, vgrad(base - 200, base + 300, [[0, C.mtnDark], [1, C.mtnDark2]]), 3, { rimA: 0.5 });
@@ -133,6 +140,7 @@ export function scene({ t = 0, mood = 'dusk', mountain = true, ground: gr = true
 export function heaven({ t = 0, mood = 'gold', y = 1200 } = {}) {
   sky(mood); bloom(540, 760, 900, mood);
   cloudBand(360, 200, t, { seed: 21, speed: 6, tone: 1, alpha: 0.5, mood }); cloudBand(y - 80, 240, t, { seed: 4, speed: 7, tone: 2, alpha: 0.75, mood, n: 10, scale: 1.2 });
+  paperSky(t, mood);
   ridge(y + 110, 110, vgrad(y, y + 400, [[0, '#A89098'], [1, '#7C6670']]), 5, { rimA: 0.8, soft: 1 });
   cloudBand(y + 260, 260, t, { seed: 8, speed: 5, tone: 1, alpha: 0.85, mood, n: 10, scale: 1.3 });
 }
@@ -170,7 +178,7 @@ export function garland(x1, y1, x2, y2, sag = 60, r = 11, n = 16) {
 // ══════════════════════════ SHIVA ══════════════════════════
 /** Shiva, front view. origin = between his feet, he stands ~880 px tall at s=1.
  *  pose: POSE.* or poseMix(a, b, t) · staff: true draws the trident in his left hand (viewer's left) · eyes: 'open' | 'closed' */
-export function shiva({ x = 540, y = 1330, s = 1, dir = 1, pose = POSE.hold, staff = true, eyes = 'open', look = 0, glow = 0, bob = 0 } = {}) {
+export function shiva({ x = 540, y = 1330, s = 1, dir = 1, pose = POSE.hold, staff = true, eyes = 'open', look = 0, glow = 0, bob = 0, t = 0 } = {}) {
   begin(x, y + bob, s, dir);
   if (glow) { ctx.fillStyle = rgrad(0, -520, 0, 520, [[0, `rgba(255,236,180,${0.5 * glow})`], [1, 'rgba(255,236,180,0)']]); ctx.fillRect(-520, -1040, 1040, 1040); }
   const skin = C.blue, sh = C.blueShade;
@@ -204,14 +212,14 @@ export function shiva({ x = 540, y = 1330, s = 1, dir = 1, pose = POSE.hold, sta
   line([[-30, -905], [30, -905]], F('#3C2D28'), 4); line([[-38, -872], [38, -872]], F('#3C2D28'), 4);
   ell(-48, -756, 9, 17, F(skin)); ell(48, -756, 9, 17, F(sh));
   ctx.beginPath(); ctx.ellipse(0, -756, 47, 57, 0, 0, TAU); fillRim(F(skin), 0.5, 3);
-  ctx.beginPath(); ctx.ellipse(0, -740, 46, 52, 0, 0.1, Math.PI - 0.1); ctx.fillStyle = F(sh); ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.ellipse(0, -740, 46, 52, 0, 0.1, Math.PI - 0.1); ctx.fillStyle = F(sh); ctx.save(); ctx.globalAlpha *= 0.28; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.moveTo(-47, -780); ctx.quadraticCurveTo(0, -840, 47, -780); ctx.quadraticCurveTo(0, -806, -47, -780); ctx.fillStyle = F(C.jata); ctx.fill();   // hairline
   if (!S.sil) {
     circle(-34, -884, 17, C.cream); circle(-26, -888, 15, C.jata);   // crescent
     [-798, -790, -782].forEach((yy) => line([[-25, yy + 8], [25, yy + 8]], 'rgba(247,235,203,0.85)', 3.4));
     ell(0, -800, 4.5, 11, '#C2432A');
     const ey = -760; [-1, 1].forEach((sd) => { const ex = sd * 19;
-      if (eyes === 'closed') { ctx.beginPath(); ctx.arc(ex, ey, 9, 0.15, Math.PI - 0.15); ctx.strokeStyle = '#1F1511'; ctx.lineWidth = 3.2; ctx.stroke(); }
+      if (eyes === 'closed' || (t + 1.3) % 4.8 < 0.14) { ctx.beginPath(); ctx.arc(ex, ey, 9, 0.15, Math.PI - 0.15); ctx.strokeStyle = '#1F1511'; ctx.lineWidth = 3.2; ctx.stroke(); }
       else { ell(ex, ey, 10, 6.4, C.cream); circle(ex + look * 3, ey, 4.4, '#1F1511'); circle(ex + look * 3 + 1.4, ey - 1.4, 1.4, '#fff'); ctx.beginPath(); ctx.moveTo(ex - 11, ey - 1); ctx.quadraticCurveTo(ex, ey - 9, ex + 11, ey - 1); ctx.strokeStyle = '#1F1511'; ctx.lineWidth = 2.6; ctx.stroke(); }
       ctx.beginPath(); ctx.moveTo(ex - sd * 13, ey - 14); ctx.quadraticCurveTo(ex, ey - 20, ex + sd * 12, ey - 14); ctx.strokeStyle = '#2A1D18'; ctx.lineWidth = 3.4; ctx.stroke(); });
     line([[0, -756], [-3, -738], [4, -737]], 'rgba(40,60,90,0.55)', 2.6);
@@ -284,7 +292,7 @@ export function nandi({ x = 540, y = 1330, s = 1, dir = 1, walk = 0, blanket = t
   leg(-86, 0, 0); leg(160, Math.PI, 0);
   ctx.beginPath(); ctx.moveTo(150, -380); ctx.quadraticCurveTo(250, -400, 292, -340); ctx.quadraticCurveTo(318, -290, 292, -250); ctx.lineTo(210, -250); ctx.closePath(); fillRim(F(C.nandi), 0.55, 3);   // neck + head
   ctx.beginPath(); ctx.ellipse(300, -282, 56, 40, 0.28, 0, TAU); fillRim(F(C.nandi), 0.55, 3);
-  ctx.beginPath(); ctx.ellipse(204, -378, 30, 18, 0.5, 0, TAU); ctx.fillStyle = F(C.nandiShade); ctx.fill();   // ear
+  ctx.beginPath(); ctx.ellipse(204, -378, 30, 18, 0.5 + 0.24*Math.sin(walk*1.6), 0, TAU); ctx.fillStyle = F(C.nandiShade); ctx.fill();   // ear
   [[236, -394, 262, -468, 302, -476], [250, -396, 280, -450, 322, -438]].forEach(([a, b, c, d, e, f], i) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo(c, d, e, f); ctx.strokeStyle = F(C.horn); ctx.lineWidth = 16 - i * 3; ctx.lineCap = 'round'; ctx.stroke(); });
   if (!S.sil) { circle(278, -308, 6.5, '#1F1511'); circle(280, -310, 2, '#fff'); ell(330, -276, 7, 4.4, '#8C8478'); ell(262, -352, 9, 15, '#B3322A', 0.4); }
   if (blanket) { ctx.beginPath(); ctx.roundRect(-96, -410, 190, 98, 14); ctx.fillStyle = F(C.blanket); ctx.fill(); ctx.strokeStyle = F(C.blanketGold || '#D9A441'); ctx.lineWidth = 6; ctx.stroke(); if (!S.sil) [-48, 0, 48].forEach((cx2) => { circle(cx2 - 2, -360, 15, '#D9A441'); circle(cx2 - 2, -360, 9, C.blanketDark); circle(cx2 - 2, -360, 4, '#D9A441'); }); }
@@ -292,7 +300,7 @@ export function nandi({ x = 540, y = 1330, s = 1, dir = 1, walk = 0, blanket = t
   ctx.restore();
 }
 /** Airavata the white elephant, side view facing right, with an optional rider */
-export function elephant({ x = 540, y = 1330, s = 1, dir = 1, walk = 0, rider = true } = {}) {
+export function elephant({ x = 540, y = 1330, s = 1, dir = 1, walk = 0, rider = true, t = walk / 3 } = {}) {
   begin(x, y, s, dir);
   const sw = (ph) => Math.sin(walk + ph) * 12;
   const leg = (lx, ph, dk) => { ctx.beginPath(); ctx.moveTo(lx - 42, -240); ctx.lineTo(lx + 42, -240); ctx.lineTo(lx + 36 + sw(ph), -16); ctx.lineTo(lx - 36 + sw(ph), -16); ctx.closePath(); fillRim(F(dk ? C.nandiShade : C.nandi), 0.5, 3); ell(lx + sw(ph), -14, 44, 14, F('#8C8478')); };
@@ -300,10 +308,19 @@ export function elephant({ x = 540, y = 1330, s = 1, dir = 1, walk = 0, rider = 
   ctx.beginPath(); ctx.ellipse(0, -330, 236, 150, 0, 0, TAU); fillRim(F(C.nandi), 0.55, 3);
   leg(-70, 0, 0); leg(190, Math.PI, 0);
   ctx.beginPath(); ctx.ellipse(250, -380, 112, 108, 0, 0, TAU); fillRim(F(C.nandi), 0.55, 3);
-  ctx.beginPath(); ctx.ellipse(196, -380, 56, 98, 0.15, 0, TAU); ctx.fillStyle = F(C.nandiShade); ctx.fill(); rim(0.4);
-  ctx.beginPath(); ctx.moveTo(330, -340); ctx.bezierCurveTo(400, -300, 392, -170, 372, -96); ctx.lineWidth = 52; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(246,226,170,0.4)'; ctx.stroke(); ctx.lineWidth = 46; ctx.strokeStyle = F(C.nandi); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(196, -380, 63 + 9*Math.sin(t*3), 98, 0.15 + 0.17*Math.sin(t*3), 0, TAU); ctx.fillStyle = F(C.nandiShade); ctx.fill(); rim(0.4);
+  ctx.beginPath(); ctx.moveTo(330, -340); ctx.bezierCurveTo(400, -300, 370 + Math.sin(t*2.6)*44, -111, 414 + Math.sin(t*2.6-0.5)*48, -136 + 24*Math.cos(t*2.6)); ctx.lineWidth = 52; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(246,226,170,0.4)'; ctx.stroke(); ctx.lineWidth = 46; ctx.strokeStyle = F(C.nandi); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(318, -318); ctx.quadraticCurveTo(402, -300, 420, -224); ctx.strokeStyle = F(C.horn); ctx.lineWidth = 14; ctx.stroke();
-  if (!S.sil) { circle(290, -404, 7, '#1F1511'); }
+  if (!S.sil) {
+    if ((t+1.1)%4.3 < 0.14) line([[280,-402],[290,-398],[300,-402]], C.ink, 4);
+    else {
+      circle(290,-404,15,C.white); circle(293,-404,10,C.ink);
+      circle(296,-408,3.4,C.white);
+    }
+    ell(285,-377,17,9,'#E6A58C');
+    line([[245,-479],[283,-466],[327,-459]],C.gold,10);
+    circle(281,-460,10,C.red); circle(281,-460,5,C.goldLight);
+  }
   ctx.beginPath(); ctx.roundRect(-130, -498, 240, 120, 20); ctx.fillStyle = F(C.blanket); ctx.fill(); ctx.strokeStyle = F('#D9A441'); ctx.lineWidth = 6; ctx.stroke();
   if (rider) { ctx.fillStyle = F('#D9A441'); ctx.fillRect(-60, -532, 130, 40); ctx.beginPath(); ctx.moveTo(-34, -534); ctx.lineTo(34, -534); ctx.lineTo(28, -640); ctx.quadraticCurveTo(0, -660, -28, -640); ctx.closePath(); fillRim(F(C.blanket), 0.5, 3);
     ell(0, -668, 25, 28, F(C.skinLight)); poly([[-24, -682], [0, -742], [24, -682]], F(C.gold)); if (!S.sil) { circle(-8, -668, 2.4, '#1F1511'); circle(8, -668, 2.4, '#1F1511'); } }
@@ -371,8 +388,13 @@ export function bride({ x = 540, y = 1330, s = 1, sway = 0, garland: g = true, g
 /** a quiet chapter tag: gold serif small text between two fine rules (e.g. "SHIVA PURANA · RUDRA SAMHITA") */
 export function tag(text, x = 540, y = 330, a = 1, size = 34) {
   ctx.save(); ctx.globalAlpha *= a; ctx.font = `700 ${size}px Cinzel`; ctx.letterSpacing = `${size * 0.18}px`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const w = ctx.measureText(text).width; ctx.shadowColor = 'rgba(20,10,5,0.6)'; ctx.shadowBlur = 12; ctx.fillStyle = '#EBD7A4'; ctx.fillText(text, x, y);
-  ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(235,215,164,0.7)'; ctx.lineWidth = 2; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(x + sd * (w / 2 + 28), y); ctx.lineTo(x + sd * (w / 2 + 120), y); ctx.stroke(); circle(x + sd * (w / 2 + 20), y, 3.5, '#EBD7A4'); });
+  const w = ctx.measureText(text).width;
+  ctx.translate(x, y); const fit = Math.min(1, 914 / (w + 140)); ctx.scale(fit, fit);
+  x = y = 0;
+  ctx.fillStyle = 'rgba(44,21,36,0.84)'; ctx.beginPath();
+  ctx.roundRect(-w/2-28, -size*0.93, w+56, size*1.86, size*0.88); ctx.fill();
+  ctx.shadowColor = 'rgba(20,10,5,0.6)'; ctx.shadowBlur = 12; ctx.fillStyle = '#EBD7A4'; ctx.fillText(text, x, y);
+  ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(235,215,164,0.7)'; ctx.lineWidth = 2; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(x + sd * (w / 2 + 38), y); ctx.lineTo(x + sd * (w / 2 + 70), y); ctx.stroke(); circle(x + sd * (w / 2 + 27), y, 3.5, '#EBD7A4'); });
   ctx.restore();
 }
 /** a golden glow that pulses behind a sacred figure */
