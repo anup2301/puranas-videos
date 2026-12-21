@@ -2,6 +2,9 @@ name: Daily Purana stories
 on:
   schedule:
     - cron: '45 14 * * *'   # GitHub runs this late and unreliably; it only stages the next video, it does not decide posting time
+  push:
+    branches: [main]
+    paths: ['stage-request.txt']   # stage only: inputs are empty, so no posting secrets are passed
   workflow_dispatch:
     inputs:
       mode:
