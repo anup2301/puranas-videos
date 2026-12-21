@@ -8,17 +8,17 @@
   "music": "bed",
   "sources": ["Bhagavata Purana, Canto 4, chapters 8-9, 12."],
   "lines": [
-    { "text": "What can a five-year-old do that makes the gods afraid?", "caps": "What can a *five-year-old | do that makes | the *gods afraid?" },
-    { "text": "Sage Narada tested him. Go home, child. This path is too hard.", "caps": "Narada *tested him. | Go home, child." },
-    { "text": "Dhruva refused. So Narada gave him a mantra for Vishnu, and sent him to a forest by the river Yamuna.", "caps": "A *mantra for Vishnu. | A forest by the *Yamuna." },
-    { "text": "He ate less each month. First fruit. Then leaves. Then water. Then only air.", "caps": "First *fruit. | Then *leaves. | Then *water. | Then only *air." },
-    { "text": "By the fifth month, he stood on one foot and stopped breathing. The earth began to lean.", "caps": "One *foot. | *No breath. | The *earth | began to lean." },
-    { "text": "The gods could not breathe. They ran to Vishnu for help.", "caps": "The *gods | could not *breathe. | They ran to *Vishnu." },
-    { "text": "Vishnu said: I will go to him myself.", "caps": "Vishnu said: | I will go *myself." },
-    { "text": "Dhruva was seeing Vishnu in his mind, when the vision vanished. He opened his eyes. And Vishnu stood in front of him.", "caps": "The vision *vanished. | He opened his *eyes. | Vishnu *stood there." },
-    { "text": "The boy could not speak. So Vishnu touched him with his conch, and the words poured out.", "caps": "Vishnu touched him | with his *conch. | And the *words came." },
-    { "text": "Vishnu promised him thirty-six thousand years as king, and a star that would never move.", "caps": "*36,000 years as king. | And a *star | that never moves." },
-    { "text": "But in this telling, Dhruva felt ashamed, like a beggar who asked an emperor for a few broken grains.", "caps": "He felt like a *beggar | who asked an *emperor | for *broken grains." },
-    { "text": "The boy who wanted a seat found one that no one can ever take. Follow for more stories.", "caps": "A seat *no one | can *take. | Follow for | *more stories." }
+    { "say": "पाँच साल का बच्चा ऐसा क्या कर सकता है कि देवता भी डर जाएँ?", "text": "What can a five-year-old do that makes the gods afraid?", "caps": "What can a *five-year-old | do that makes | the *gods afraid?" },
+    { "say": "नारद मुनि ने उसकी परीक्षा ली। बोले, घर लौट जाओ बेटा। ये रास्ता बहुत कठिन है।", "text": "Sage Narada tested him. Go home, child. This path is too hard.", "caps": "Narada *tested him. | Go home, child." },
+    { "say": "ध्रुव ने मना कर दिया। तब नारद जी ने उसे विष्णु का मंत्र दिया और यमुना किनारे एक वन में भेज दिया।", "text": "Dhruva refused. So Narada gave him a mantra for Vishnu, and sent him to a forest by the river Yamuna.", "caps": "A *mantra for Vishnu. | A forest by the *Yamuna." },
+    { "say": "हर महीने उसका भोजन कम होता गया। पहले फल, फिर पत्ते, फिर पानी और फिर सिर्फ़ हवा।", "text": "He ate less each month. First fruit. Then leaves. Then water. Then only air.", "caps": "First *fruit. | Then *leaves. | Then *water. | Then only *air." },
+    { "say": "पाँचवें महीने तक ध्रुव एक पैर पर खड़ा था। उसने साँस रोक ली। धरती एक ओर झुकने लगी।", "text": "By the fifth month, he stood on one foot and stopped breathing. The earth began to lean.", "caps": "One *foot. | *No breath. | The *earth | began to lean." },
+    { "say": "देवताओं को भी साँस नहीं आ रही थी। वे सहायता माँगने विष्णु के पास दौड़े।", "text": "The gods could not breathe. They ran to Vishnu for help.", "caps": "The *gods | could not *breathe. | They ran to *Vishnu." },
+    { "say": "विष्णु ने कहा, मैं खुद उसके पास जाऊँगा।", "text": "Vishnu said: I will go to him myself.", "caps": "Vishnu said: | I will go *myself." },
+    { "say": "ध्रुव के मन में विष्णु की छवि थी। अचानक वो ओझल हो गई। उसने आँखें खोलीं तो सामने स्वयं विष्णु खड़े थे।", "text": "Dhruva was seeing Vishnu in his mind, when the vision vanished. He opened his eyes. And Vishnu stood in front of him.", "caps": "The vision *vanished. | He opened his *eyes. | Vishnu *stood there." },
+    { "say": "बालक के मुँह से शब्द नहीं निकले। विष्णु ने अपने शंख से उसे छुआ और उसके मुख से प्रार्थना बह निकली।", "text": "The boy could not speak. So Vishnu touched him with his conch, and the words poured out.", "caps": "Vishnu touched him | with his *conch. | And the *words came." },
+    { "say": "विष्णु ने उसे छत्तीस हज़ार साल का राज और आकाश में एक ऐसा तारा देने का वचन दिया जो कभी अपनी जगह से नहीं हिलेगा।", "text": "Vishnu promised him thirty-six thousand years as king, and a star that would never move.", "caps": "*36,000 years as king. | And a *star | that never moves." },
+    { "say": "इस कथा में ध्रुव को संकोच हुआ। जैसे किसी भिखारी ने सम्राट से अनाज के चंद टूटे दाने माँग लिए हों।", "text": "But in this telling, Dhruva felt ashamed, like a beggar who asked an emperor for a few broken grains.", "caps": "He felt like a *beggar | who asked an *emperor | for *broken grains." },
+    { "say": "जिस बालक को एक जगह चाहिए थी, उसे ऐसी जगह मिली जिसे कोई छीन नहीं सकता। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।", "text": "The boy who wanted a seat found one that no one can ever take. Follow for more stories.", "caps": "A seat *no one | can *take. | Follow for | *more stories." }
   ]
 }

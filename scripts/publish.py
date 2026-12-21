@@ -65,7 +65,7 @@ def youtube(story, lang, meta):
     if not (cid and sec and ref): return 'skipped (Zapier posts YouTube; no YT_* secrets set)'
     tok = call('https://oauth2.googleapis.com/token', {'client_id': cid, 'client_secret': sec, 'refresh_token': ref, 'grant_type': 'refresh_token'})['access_token']
     video = urllib.request.urlopen(meta['video_url'], timeout=300).read()
-    body = json.dumps({'snippet': {'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'], 'categoryId': '27', 'defaultLanguage': lang, 'defaultAudioLanguage': lang},
+    body = json.dumps({'snippet': {'title': meta['title'], 'description': meta['description'], 'tags': meta['tags'], 'categoryId': '27', 'defaultLanguage': lang, 'defaultAudioLanguage': meta['audio_language']},
                        'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False}}).encode()
     init = urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', data=body, method='POST',
         headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(len(video))})

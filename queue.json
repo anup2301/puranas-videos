@@ -100,5 +100,6 @@
  "languages": [
   "en"
  ],
- "note_languages": "Hindi paused. Add 'hi' to languages to resume."
+ "narration_language": "hi",
+ "note_languages": "One Hindi voiceover per story. The en slot carries English captions and metadata for Make.com."
 }

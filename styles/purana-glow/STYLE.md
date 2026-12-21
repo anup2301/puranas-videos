@@ -19,20 +19,20 @@ Amber paper, cream highlights and deep plum shadows frame the characters. Use sa
 
 ## 3. Format
 
-- Render at **1080 × 1920, 30 fps**. Follow each story's script, narration settings, lead, pauses and outro. Keep the chosen music setting. The audition uses spoken English with short effects and no music.
+- Render at **1080 × 1920, 30 fps**. Use **Hindi narration with English captions**. Write natural Hindi in `say` and its English translation in `text` for each cut. Gemini reads `say` in one continuous performance using the Charon voice. The renderer keeps the lead, outro, sound cues and selected music setting. Default to no background music.
 - Keep narration conversational and source-grounded. Identify the source, book and chapter in the script. Acknowledge variants when relevant. Treat scriptural figures with care.
 - The engine lives in [engine-glow](../../engine-glow). The daily build copies that directory, then installs the story's `script.en.json` and `shots.js`. Set `"style": "purana-glow"` in `story.json`. Only future renders pick up these changes.
 
 ## 4. Captions
 
-Write the words in speaking order, for example `"caps": "He *thought | it was a *fruit."`. Use two to four words per phrase with one `*` on the key word. Keep names together. Read the chunks aloud to catch awkward breaks. The renderer splits longer phrases and supplies missing emphasis.
+Write the caption words in English translation order, for example `"caps": "He *thought | it was a *fruit."`. Use two to four words per phrase with one `*` on the key word. Keep names together. Read the chunks aloud to catch awkward breaks. The renderer splits longer phrases and supplies missing emphasis.
 
-Cinzel Bold starts at 81 px and fits each line to 846 px. The caption is centred at (512, 1488) with a right-side allowance for player buttons. Ivory letters have a plum outline. The mint word lifts once near its estimated start. The project estimates word times from line duration. Always listen to check the action against the voice.
+Cinzel Bold starts at 81 px and fits each line to 846 px. The caption is centred at (512, 1488) with a right-side allowance for player buttons. Ivory letters have a plum outline. The mint word lifts once near its estimated start. The project estimates shot boundaries from Hindi pauses and caption word times from line duration. Always listen to check the action against the voice.
 
 ## 5. Engine map
 | file | gives you |
 |---|---|
-| `script.json` | title, voice, speed, lead, outro, gap, music (`bed`·`none`·`audio/x.mp3`), sources, lines `{text, caps, gap}` |
+| `script.json` | title, lead, outro, music (`bed`·`none`·`audio/x.mp3`), sources, lines `{say, text, caps}` |
 | `src/shots.js` | **the per-video file**: the shot list + sound cues |
 | `src/core/kit.js` | scenery + figures + graphics (below) |
 | `src/core/lib.js` | `W H FPS`, palette `C`, `clamp lerp seg eo eio eob rnd`, `circle ell line poly vgrad rgrad rim fillRim` |

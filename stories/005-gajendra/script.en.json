@@ -11,46 +11,57 @@
   ],
   "lines": [
     {
+      "say": "जब अपना सारा बल भी कम पड़ जाए, तब आप क्या करेंगे?",
       "text": "What do you do when your own strength is not enough?",
       "caps": "What do you do when | your own *strength | is *not enough?"
     },
     {
+      "say": "गर्मी का दिन था। गजेंद्र नाम का विशाल हाथी अपने झुंड को त्रिकूट पर्वत की एक झील पर ले गया।",
       "text": "A huge elephant named Gajendra led his herd to a lake on Mount Trikuta. The day was hot.",
       "caps": "*Gajendra | led his herd | to a *lake."
     },
     {
+      "say": "उसने पानी पिया, स्नान किया और परिवार पर पानी उछाला। तभी एक मगरमच्छ ने उसका पैर पकड़ लिया।",
       "text": "He drank, he bathed, he splashed his family. Then a crocodile bit his leg.",
       "caps": "He *splashed his family. | Then a *crocodile | bit his leg."
     },
     {
+      "say": "गजेंद्र ने पैर खींचा तो मगरमच्छ ने उसे वापस खींच लिया। परिवार ने भी ज़ोर लगाया, मगर कोई उसे छुड़ा नहीं पाया।",
       "text": "He pulled. The crocodile pulled back. His family tried to help, but nobody could free him.",
       "caps": "He *pulled. | It pulled *back. | Nobody could *free him."
     },
     {
+      "say": "कथा के अनुसार ये संघर्ष हज़ार साल चला। पानी में मगरमच्छ की ताकत बढ़ती गई और हाथी कमज़ोर होता गया।",
       "text": "The fight lasted a thousand years in this telling. In the water, the crocodile grew stronger. The elephant grew weak.",
       "caps": "A *thousand years. | The crocodile grew *stronger. | He grew *weak."
     },
     {
+      "say": "तभी गजेंद्र को पिछले जन्म की एक प्रार्थना याद आई। उसने पैर खींचना छोड़ दिया।",
       "text": "Then Gajendra remembered a prayer from a past life, and stopped pulling.",
       "caps": "A *prayer | from a *past life. | He *stopped pulling."
     },
     {
+      "say": "उसने सूँड में एक कमल उठाया और कहा, जो सबके आधार हैं, मैं उनकी शरण में हूँ।",
       "text": "He lifted a lotus with his trunk and said: I surrender to the One behind everything.",
       "caps": "A *lotus | in his trunk. | I *surrender."
     },
     {
+      "say": "देवता नहीं आए। गजेंद्र ने किसी एक देवता को नहीं, सभी देवताओं के आधार को पुकारा था।",
       "text": "The gods did not come. He had not called a god. He had called the One behind all gods.",
       "caps": "The *gods did not come. | He called the *One | behind all gods."
     },
     {
+      "say": "विष्णु गरुड़ पर सवार होकर इतनी तेज़ी से आए कि चक्र अभी उनके हाथ में था। उन्होंने हाथी और मगरमच्छ दोनों को झील से बाहर खींच लिया।",
       "text": "Vishnu arrived on Garuda, so fast that his chakra was still in his hand. He lifted the elephant and the crocodile out of the lake.",
       "caps": "Vishnu on *Garuda. | He *lifted them | out of the lake."
     },
     {
+      "say": "चक्र से हाथी को मुक्ति मिली। एक पुराना शाप टूटा और मगरमच्छ फिर से हूहू नाम का गंधर्व बन गया।",
       "text": "His chakra freed the elephant. The crocodile became a gandharva named Huhu, released from an old curse.",
       "caps": "The *chakra spun. | The crocodile was *Huhu, | freed from a *curse."
     },
     {
+      "say": "गजेंद्र भी कभी इंद्रद्युम्न नाम के राजा थे। उन्हें एक ऋषि ने शाप दिया था। उनकी जीत तब हुई जब उन्होंने ज़ोर लगाना छोड़ा और भगवान को पुकारा। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।",
       "text": "Gajendra was once a king named Indradyumna, cursed by a sage. He did not win by strength. He won when he let go and called. Follow for more stories.",
       "caps": "He did not win by *strength. | He won when he | *called out. | Follow for *more stories."
     }

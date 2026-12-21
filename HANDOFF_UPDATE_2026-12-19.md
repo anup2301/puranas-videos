@@ -1,3 +1,5 @@
+> **Current narration settings** supersede the voice plan below. [Hindi Katha](SETUP.md#hindi-narration) uses Gemini Charon with Hindi `say` and English `text` and `caps`. Check `queue.json` for the current story status.
+
 # Handoff update, 2026-12-19 (read this together with HANDOFF.md)
 
 This file adds what changed after HANDOFF.md was written on 2026-12-12. Where the two disagree, this file wins.

@@ -11,46 +11,57 @@
   ],
   "lines": [
     {
+      "say": "देवता भी अपनी सारी शक्ति खो सकते हैं। सुनिए, उन्हें वो शक्ति वापस कैसे मिली।",
       "text": "Even the gods can lose all their power. This is how they got it back.",
       "caps": "Even the *gods | can lose *all their power. | This is how they got it *back."
     },
     {
+      "say": "एक ऋषि के शाप से देवताओं का बल चला गया और असुरों ने स्वर्ग पर अधिकार कर लिया।",
       "text": "A sage's curse drained the gods of their strength, and the demons took over the heavens.",
       "caps": "A sage's *curse | drained their *strength. | The *demons took the heavens."
     },
     {
+      "say": "विष्णु ने कहा, अभी असुरों से संधि कर लो। मिलकर दूध के सागर को मथो। उससे तुम्हें अमर कर देने वाला अमृत मिलेगा।",
       "text": "Vishnu told them: make peace with the demons for now, and churn the ocean of milk. It will give you amrita, the nectar of immortality.",
       "caps": "*Churn the ocean. | It will give you *amrita, | the nectar of *immortality."
     },
     {
+      "say": "मंदर पर्वत बना मथानी और नागराज वासुकि बने रस्सी। देवताओं ने पूँछ पकड़ी और असुरों ने सिर।",
       "text": "Mount Mandara became the churning rod, and the serpent Vasuki became the rope. The gods held the tail. The demons held the head.",
       "caps": "*Mount Mandara | became the *rod. | The serpent *Vasuki | became the *rope."
     },
     {
+      "say": "पर पर्वत डूबने लगा। तब विष्णु एक विशाल कछुआ बने और पर्वत को अपनी पीठ पर थाम लिया।",
       "text": "But the mountain began to sink. So Vishnu became a giant tortoise and held it on his back.",
       "caps": "The mountain began to *sink. | Vishnu became a *giant tortoise."
     },
     {
+      "say": "मंथन से पूरा सागर हिल उठा। और सबसे पहले निकला भयंकर विष।",
       "text": "The churning shook the whole ocean. And the first thing to rise was a terrible poison.",
       "caps": "The ocean *shook. | The first thing to rise | was a terrible *poison."
     },
     {
+      "say": "सब डरकर भागे। शिव ने विष पिया और उसे अपने कंठ में रोक लिया। उनका कंठ नीला पड़ गया।",
       "text": "Everyone ran in fear. Shiva drank the poison and held it in his throat, which turned blue.",
       "caps": "Everyone *ran. | *Shiva drank the poison. | His throat turned *blue."
     },
     {
+      "say": "मंथन चलता रहा। लहरों से निकलीं अद्भुत चीज़ें। एक दिव्य गाय, एक सफ़ेद हाथी, एक घोड़ा और देवी लक्ष्मी। उन्होंने विष्णु को चुना।",
       "text": "The churning went on. Wonders rose from the waves: a divine cow, a white elephant, a horse, and the goddess Lakshmi, who chose Vishnu.",
       "caps": "*Wonders rose | from the waves. | *Lakshmi | chose *Vishnu."
     },
     {
+      "say": "आखिरकार हाथ में अमृत का कलश लिए धन्वंतरि प्रकट हुए।",
       "text": "At last Dhanvantari appeared, holding a pot of amrita.",
       "caps": "At last, *Dhanvantari | appeared with the *amrita."
     },
     {
+      "say": "असुरों ने कलश छीन लिया। पर विष्णु ने मोहिनी का रूप धरा और असुरों को चकमा दिया। अमृत देवताओं को मिला।",
       "text": "The demons grabbed it. But Vishnu, as the enchantress Mohini, tricked them, and the gods drank the nectar.",
       "caps": "The demons *grabbed it. | *Mohini tricked them. | The gods *drank."
     },
     {
+      "say": "धीरज और मिलकर किए गए प्रयास ने शाप को जीत में बदल दिया। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।",
       "text": "Patience and teamwork turned a curse into victory. Follow for more stories.",
       "caps": "*Patience and teamwork | turned a *curse | into *victory. | Follow for *more stories."
     }

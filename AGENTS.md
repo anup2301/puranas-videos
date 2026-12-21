@@ -1,6 +1,6 @@
 # AGENTS.md: conventions for writing the Puranas Shorts
 
-This project is a daily YouTube/Facebook/Instagram Short (45-60 seconds, English) retelling one story from the 18 Puranas. The writing skills in `skills/creative-writing-skills/` read this file. The step-by-step method for our format is `skills/puranas-story-writer/SKILL.md`.
+This project is a daily YouTube/Facebook/Instagram Short (45-60 seconds, Hindi narration and English captions) retelling one story from the 18 Puranas. The writing skills in `skills/creative-writing-skills/` read this file. The step-by-step method for our format is `skills/puranas-story-writer/SKILL.md`.
 
 ## The channel voice
 - A calm, reverent storyteller. Plain, concrete words. Short sentences. No jokes at the gods' expense, no modern slang.
@@ -16,7 +16,7 @@ This project is a daily YouTube/Facebook/Instagram Short (45-60 seconds, English
 - We rotate across the 18 Puranas, not only the Bhagavata. Done so far: Bhagavata (Prahlada, Dhruva, Gajendra, Vamana, Ajamila, Samudra Manthan, Matsya, Kaliya, Nilakantha), Shiva Purana (Shiva's wedding, the pillar of fire).
 
 ## Format of a story (what the pipeline reads)
-- `stories/<id>/script.en.json`: `lines` = one sentence per line (about 8-15 words), 10-11 lines, about 100-130 spoken words. Each line has `text` (spoken) and `caps` (caption chunks split by " | ", a `*` marks the bright word). Settings: voice `bm_george`, speed 0.95, gap 0.4.
+- `stories/<id>/script.en.json`: `lines` = one sentence per line (about 8-15 words), 10-11 lines, about 100-130 spoken words. Each line needs `say` (natural spoken Hindi in Devanagari), `text` (English translation) and `caps` (English caption chunks split by ` | `, with `*` before one highlighted word). Preserve the same meaning and action in both languages. The daily workflow uses Gemini Charon and estimates English word times within each Hindi line. Set `music` to `none` unless requested otherwise.
 - `stories/<id>/story.json`: id, `"style": "purana-glow"`, sources, and the `en` block (title, description, tags, facebook caption, instagram caption, thumbnail text).
 - `stories/<id>/shots.js`: one shot per line, in the Purana Glow kit (`styles/purana-glow/STYLE.md`).
 - Titles make the viewer curious ("Two Gods Raced to the End of a Pillar of Fire"), under 100 characters, ending with the Purana or the names.

@@ -11,55 +11,67 @@
   ],
   "lines": [
     {
+      "say": "हनुमान अभी आधा समुद्र ही पार कर पाए थे कि सागर ने ही उनकी राह रोक ली। एक बार नहीं, तीन बार।",
       "text": "Hanuman was halfway across the ocean when the sea itself tried to stop him. Three times.",
       "caps": "*Hanuman was halfway | across the *ocean | when the sea itself | tried to *stop him. | *Three times."
     },
     {
+      "say": "सबसे पहले लहरों से सोने का एक पहाड़ उठा और उनके सामने आ खड़ा हुआ। ये थे मैनाक। वो शत्रु नहीं थे। उन पर हनुमान के पिता का एक ऋण था।",
       "text": "First, a golden mountain rose out of the waves and blocked his path. It was Mainaka, and he wasn't an enemy. He owed a debt to Hanuman's father.",
       "caps": "*First, a golden mountain | rose out of the waves | and blocked his *path. | It was *Mainaka, | and he wasn't an *enemy. | He owed a *debt | to Hanuman's father."
     },
     {
+      "say": "बहुत पहले इंद्र ने पहाड़ों के पंख काट दिए थे। मैनाक पर भी वार होने ही वाला था कि पवन देव ने उन्हें उठाकर समुद्र में डाल दिया। इस तरह उनकी जान बच गई।",
       "text": "Long ago, Indra had cut the wings off every mountain. Mainaka was about to be struck, but Vayu, the wind god, threw him into the sea and saved him.",
       "caps": "*Long ago, Indra | had cut the *wings | off every mountain. | Mainaka was about to be struck, | but *Vayu, the wind god, | threw him into the *sea | and saved him.",
       "gap": 0.7
     },
     {
+      "say": "मैनाक तो बस मदद करना चाहते थे। उन्होंने विनती की कि हनुमान उनकी चोटी पर थोड़ा आराम कर लें। हनुमान ने प्यार से पर्वत को छुआ, धन्यवाद दिया और आगे उड़ चले। सीता जी को ढूँढ़ने तक न रुकने का वचन जो दिया था।",
       "text": "So Mainaka only wanted to help. He begged Hanuman to rest on his peak. Hanuman touched the mountain gently, thanked him, and flew on. He had promised not to stop until he found Sita.",
       "caps": "So Mainaka only wanted to *help. | He begged Hanuman | to *rest on his peak. | Hanuman touched the mountain gently, | *thanked him, and flew on. | He had promised not to *stop | until he found *Sita."
     },
     {
+      "say": "तभी पानी में हलचल हुई। समुद्र से एक विशाल नारी उठी, जिसका मुँह आकाश जितना चौड़ा था। ये थीं नागों की माता सुरसा। देवताओं ने उन्हें हनुमान की परीक्षा लेने भेजा था।",
       "text": "Then the water began to shake. A giant woman rose from the sea, her mouth as wide as the sky. This was Surasa, the mother of serpents, sent by the gods to test him.",
       "caps": "Then the *water began to shake. | A *giant woman rose from the sea, | her mouth as wide as the sky. | This was *Surasa, | the mother of serpents, | sent by the gods to *test him.",
       "gap": 0.8
     },
     {
+      "say": "सुरसा बोलीं, मेरे मुँह में प्रवेश किए बिना कोई आगे नहीं जा सकता।",
       "text": "She said: no one passes me without entering my mouth.",
       "caps": "She said: | no one *passes me | without entering my *mouth.",
       "gap": 0.9
     },
     {
+      "say": "हनुमान उनसे लड़े नहीं। उन्होंने अपना आकार बढ़ाया तो सुरसा ने मुँह और बड़ा कर लिया। हनुमान और बढ़े, तो सुरसा भी बढ़ गईं।",
       "text": "Hanuman did not fight her. He grew bigger, and she opened her mouth wider. He grew again, and so did she.",
       "caps": "Hanuman did not *fight her. | He *grew bigger, | and she opened her mouth wider. | He grew *again, | and so did she."
     },
     {
+      "say": "फिर एक ही पल में हनुमान अँगूठे जितने छोटे हो गए। सुरसा मुँह बंद कर पातीं, उससे पहले ही वे अंदर जाकर बाहर भी आ गए।",
       "text": "Then, in one breath, Hanuman became as small as a thumb. He slipped into her mouth, and out again, before she could close it.",
       "caps": "Then, in one *breath, | Hanuman became as *small as a thumb. | He *slipped into her mouth, | and out again, | before she could *close it.",
       "gap": 0.7
     },
     {
+      "say": "हनुमान ने प्रणाम किया और बोले, माता, मैंने आपकी बात रख ली। आपके मुँह में भी हो आया। अब मुझे जाने दीजिए। सुरसा मुस्कुराईं और उन्हें आशीर्वाद दिया।",
       "text": "He bowed and said: I kept your word. I went into your mouth. Now let me go. Surasa smiled, and blessed him.",
       "caps": "He *bowed and said: | I kept your *word. | I went into your mouth. | Now let me go. | *Surasa smiled, | and *blessed him."
     },
     {
+      "say": "तीसरी बार कोई परीक्षा नहीं थी। सिंहिका नाम की एक राक्षसी उड़ते प्राणियों की परछाईं पकड़कर उन्हें नीचे खींच लेती थी। उसने हनुमान की परछाईं पकड़ ली। वे आगे बढ़ ही नहीं पाए।",
       "text": "The third one was no test. Simhika, a sea demoness, caught flying creatures by their shadows, and dragged them down. She grabbed Hanuman's shadow, and he couldn't move.",
       "caps": "The *third one was no test. | *Simhika, a sea demoness, | caught flying creatures | by their *shadows, | and dragged them down. | She *grabbed Hanuman's shadow, | and he couldn't *move.",
       "gap": 0.9
     },
     {
+      "say": "हनुमान ने फिर वही युक्ति अपनाई। वे विशाल हो गए। सिंहिका ने उन्हें निगलने के लिए मुँह खोला। हनुमान छोटे हुए, अंदर गए और उसका अंत कर दिया। सागर शांत हो गया।",
       "text": "So he did it again. He grew huge, she opened her mouth to swallow him, and he shrank, slipped inside, and ended her. The sea went silent.",
       "caps": "So he *did it again. | He grew *huge, | she opened her mouth to swallow him, | and he *shrank, slipped inside, | and *ended her. | The sea went *silent."
     },
     {
+      "say": "तीन परीक्षाएँ, तीन अलग जवाब। पर्वत के लिए आभार, नागमाता के सामने चतुराई, और राक्षसी के सामने साहस। सुबह होते ही उन्हें लंका का तट दिखाई देने लगा।",
       "text": "Three tests, three different answers: thanks for the mountain, cleverness for the serpent, and courage for the demon. And by morning, he could see the shore of Lanka.",
       "caps": "*Three tests, | three different answers: | *thanks for the mountain, | *cleverness for the serpent, | and *courage for the demon. | And by *morning, | he could see the shore of *Lanka."
     }

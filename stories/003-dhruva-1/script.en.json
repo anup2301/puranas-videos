@@ -8,17 +8,17 @@
   "music": "bed",
   "sources": ["Bhagavata Purana, Canto 4, chapters 8-9."],
   "lines": [
-    { "text": "A king had two wives. One was loved. One was forgotten.", "caps": "A king had *two wives. | One *loved. | One *forgotten." },
-    { "text": "The forgotten wife had a son. His name was Dhruva.", "caps": "The forgotten wife | had a *son. | His name was *Dhruva." },
-    { "text": "One day, the five-year-old climbed onto his father's lap.", "caps": "Five years old, | he climbed his | *father's lap." },
-    { "text": "His stepmother pulled him off. You were not born from me. You have no right to that seat.", "caps": "His stepmother | *pulled him off. | You have no *right | to that *seat." },
-    { "text": "His father watched. And said nothing.", "caps": "His *father watched. | And said *nothing." },
-    { "text": "Dhruva ran to his mother, tears on his face.", "caps": "Dhruva ran | to his *mother." },
-    { "text": "She said: there is one seat no one can ever take from you. Find Vishnu.", "caps": "One *seat | no one can | *take from you. | Find *Vishnu." },
-    { "text": "The five-year-old walked into the forest. Alone.", "caps": "Five years old. | Into the *forest. | *Alone." },
-    { "text": "Sage Narada found him and asked: why are you here, child?", "caps": "Sage *Narada | found him. | Why are you *here?" },
-    { "text": "Dhruva said: I want what cannot be taken away.", "caps": "I want what | cannot be *taken away." },
-    { "text": "Narada tried to send him home. The boy did not move.", "caps": "Narada tried | to send him *home. | The boy did | not *move." },
-    { "text": "Part two tomorrow: what a five-year-old taught the gods. Follow for more stories.", "caps": "What a five-year-old | *taught the gods. | Follow for | *more stories." }
+    { "say": "एक राजा की दो रानियाँ थीं। एक को बहुत स्नेह मिलता था। दूसरी को राजा भुला बैठे थे।", "text": "A king had two wives. One was loved. One was forgotten.", "caps": "A king had *two wives. | One *loved. | One *forgotten." },
+    { "say": "उन्हीं दूसरी रानी का एक बेटा था। उसका नाम था ध्रुव।", "text": "The forgotten wife had a son. His name was Dhruva.", "caps": "The forgotten wife | had a *son. | His name was *Dhruva." },
+    { "say": "एक दिन पाँच साल का ध्रुव अपने पिता की गोद में जा बैठा।", "text": "One day, the five-year-old climbed onto his father's lap.", "caps": "Five years old, | he climbed his | *father's lap." },
+    { "say": "सौतेली माँ ने उसे नीचे खींच लिया। तुमने मेरी कोख से जन्म नहीं लिया। इस जगह पर तुम्हारा कोई अधिकार नहीं।", "text": "His stepmother pulled him off. You were not born from me. You have no right to that seat.", "caps": "His stepmother | *pulled him off. | You have no *right | to that *seat." },
+    { "say": "पिता सब देखते रहे। एक शब्द भी नहीं बोले।", "text": "His father watched. And said nothing.", "caps": "His *father watched. | And said *nothing." },
+    { "say": "आँखों में आँसू लिए ध्रुव दौड़कर अपनी माँ के पास गया।", "text": "Dhruva ran to his mother, tears on his face.", "caps": "Dhruva ran | to his *mother." },
+    { "say": "माँ ने कहा, एक ऐसा स्थान भी है जिसे तुमसे कोई नहीं छीन सकता। भगवान विष्णु को ढूँढ़ो।", "text": "She said: there is one seat no one can ever take from you. Find Vishnu.", "caps": "One *seat | no one can | *take from you. | Find *Vishnu." },
+    { "say": "पाँच साल का ध्रुव वन की ओर चल पड़ा। बिल्कुल अकेला।", "text": "The five-year-old walked into the forest. Alone.", "caps": "Five years old. | Into the *forest. | *Alone." },
+    { "say": "रास्ते में नारद मुनि मिले। उन्होंने पूछा, बेटा, तुम यहाँ क्यों आए हो?", "text": "Sage Narada found him and asked: why are you here, child?", "caps": "Sage *Narada | found him. | Why are you *here?" },
+    { "say": "ध्रुव बोला, मुझे वो चाहिए जो मुझसे कोई छीन न सके।", "text": "Dhruva said: I want what cannot be taken away.", "caps": "I want what | cannot be *taken away." },
+    { "say": "नारद जी ने उसे घर लौटाने की कोशिश की। ध्रुव एक कदम भी नहीं हिला।", "text": "Narada tried to send him home. The boy did not move.", "caps": "Narada tried | to send him *home. | The boy did | not *move." },
+    { "say": "कल दूसरे भाग में जानेंगे कि पाँच साल के बच्चे ने देवताओं को क्या सिखाया। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।", "text": "Part two tomorrow: what a five-year-old taught the gods. Follow for more stories.", "caps": "What a five-year-old | *taught the gods. | Follow for | *more stories." }
   ]
 }

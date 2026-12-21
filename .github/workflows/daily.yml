@@ -8,9 +8,9 @@ on:
         description: 'stage = render next story into media/ | post = post staged story to Facebook + Instagram now, then stage the next | test = render a story, post nothing'
         type: choice
         options: [stage, post, test]
-        default: stage
+        default: test
       story:
-        description: 'Story id (only for mode test)'
+        description: 'Test only. Leave blank to preview 017-hanuman-sun in Hindi.'
         required: false
         default: ''
 permissions:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      FACELESS_HOME: ${{ github.workspace }}/.cache
+      PYTHONUTF8: '1'
       CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
@@ -30,24 +30,24 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
-      - run: pip install numpy scipy kokoro-onnx
+      - run: pip install numpy scipy
       - run: npm i --no-save playwright-core
-      - uses: actions/cache@v4
-        with: { path: .cache/kokoro, key: kokoro-v1 }
-      - run: python scripts/voice.py --download
-      - name: Run
+      - name: Check Hindi narration and caption timing offline
+        run: python -m unittest discover -s tests
+      - name: Render with Hindi narration and English captions
         env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_TOKEN: ${{ github.event.inputs.mode == 'post' && secrets.FB_PAGE_TOKEN || '' }}
+          YT_CLIENT_ID: ${{ github.event.inputs.mode == 'post' && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ github.event.inputs.mode == 'post' && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ github.event.inputs.mode == 'post' && secrets.YT_REFRESH_TOKEN || '' }}
           POST_FROM_SCHEDULE: ${{ vars.POST_FROM_SCHEDULE }}
           MODE: ${{ github.event.inputs.mode || 'stage' }}
           STORY: ${{ github.event.inputs.story }}
           PUBLISH: ${{ vars.PUBLISH }}
         run: |
           if [ "$MODE" = "test" ]; then
-            python scripts/run_daily.py --story "${STORY:-002-prahlada-2}"
+            python scripts/run_daily.py --story "${STORY:-017-hanuman-sun}"
           elif [ "$MODE" = "post" ] && [ "$PUBLISH" != "true" ]; then
             echo "PUBLISH is not true: refusing to post"; exit 1
           else

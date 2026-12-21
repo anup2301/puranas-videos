@@ -3,17 +3,17 @@
   "voice": "bm_fable", "speed": 0.98, "lead": 0.4, "outro": 1.0, "gap": 0.3, "music": "bed",
   "sources": ["Bhagavata Purana, Canto 7, chapter 8 (Narasimha emerges from the pillar), chapters 8-9 (his anger calmed by Prahlada)."],
   "lines": [
-    { "text": "Part two. How do you kill a man who cannot be killed?", "caps": "*Part two. | How do you kill | the *unkillable?" },
-    { "text": "The king mocked his son. Where is your Vishnu? Is he in this pillar?", "caps": "*Where is | your *Vishnu? | In this *pillar?" },
-    { "text": "Prahlada answered calmly. He is everywhere. Even in this pillar.", "caps": "He is *everywhere. | Even in the *pillar." },
-    { "text": "Furious, the king struck the pillar.", "caps": "He *struck | the *pillar." },
-    { "text": "It was dusk. Not day. Not night.", "caps": "It was *dusk. | Not *day. | Not *night." },
-    { "text": "The pillar split open. Out stepped Narasimha: half man, half lion. Not a man. Not a beast.", "caps": "*Narasimha. | Half *man. | Half *lion." },
-    { "text": "He lifted the king to the doorway. Not inside. Not outside.", "caps": "Not *inside. | Not *outside." },
-    { "text": "He laid him across his lap. Not on the ground. Not in the sky.", "caps": "Not on the *ground. | Not in the *sky." },
-    { "text": "And with his bare claws, no weapon at all, the tyrant's reign was over.", "caps": "No *weapon. | Only *claws." },
-    { "text": "The lion's fury shook the worlds. Even the gods stood back. Only Prahlada stepped forward, and prayed.", "caps": "Only *Prahlada | stepped *forward." },
-    { "text": "The boy's devotion calmed the lion. The boon was clever. But devotion was stronger.", "caps": "The boon was *clever. | *Devotion | was *stronger." },
-    { "text": "Follow for tomorrow's story.", "caps": "*Follow | for *tomorrow's | story." }
+    { "say": "दूसरा भाग। जिसे कोई मार ही न सके, उसका अंत कैसे होगा?", "text": "Part two. How do you kill a man who cannot be killed?", "caps": "*Part two. | How do you kill | the *unkillable?" },
+    { "say": "राजा ने बेटे का मज़ाक उड़ाया। कहाँ हैं तुम्हारे विष्णु? क्या इस खंभे में भी हैं?", "text": "The king mocked his son. Where is your Vishnu? Is he in this pillar?", "caps": "*Where is | your *Vishnu? | In this *pillar?" },
+    { "say": "प्रह्लाद ने शांत स्वर में कहा, वे हर जगह हैं। इस खंभे में भी।", "text": "Prahlada answered calmly. He is everywhere. Even in this pillar.", "caps": "He is *everywhere. | Even in the *pillar." },
+    { "say": "राजा ने क्रोध में खंभे पर वार किया।", "text": "Furious, the king struck the pillar.", "caps": "He *struck | the *pillar." },
+    { "say": "साँझ हो चुकी थी। न दिन था, न रात।", "text": "It was dusk. Not day. Not night.", "caps": "It was *dusk. | Not *day. | Not *night." },
+    { "say": "खंभा फटा और उसमें से निकले नरसिंह। आधे मनुष्य, आधे सिंह। न पूरे मनुष्य, न पशु।", "text": "The pillar split open. Out stepped Narasimha: half man, half lion. Not a man. Not a beast.", "caps": "*Narasimha. | Half *man. | Half *lion." },
+    { "say": "उन्होंने राजा को उठाकर दहलीज़ पर रखा। न अंदर, न बाहर।", "text": "He lifted the king to the doorway. Not inside. Not outside.", "caps": "Not *inside. | Not *outside." },
+    { "say": "फिर उसे अपनी गोद में लिटाया। न धरती पर, न आकाश में।", "text": "He laid him across his lap. Not on the ground. Not in the sky.", "caps": "Not on the *ground. | Not in the *sky." },
+    { "say": "बिना किसी अस्त्र के, केवल अपने नाखूनों से उन्होंने अत्याचारी राजा का राज खत्म कर दिया।", "text": "And with his bare claws, no weapon at all, the tyrant's reign was over.", "caps": "No *weapon. | Only *claws." },
+    { "say": "नरसिंह के क्रोध से सारे लोक काँप उठे। देवता भी पीछे हट गए। सिर्फ़ प्रह्लाद आगे बढ़े और प्रार्थना करने लगे।", "text": "The lion's fury shook the worlds. Even the gods stood back. Only Prahlada stepped forward, and prayed.", "caps": "Only *Prahlada | stepped *forward." },
+    { "say": "बालक की भक्ति ने नरसिंह को शांत कर दिया। राजा ने बड़ी चतुराई से वर माँगा था, पर भक्ति उससे भी शक्तिशाली निकली।", "text": "The boy's devotion calmed the lion. The boon was clever. But devotion was stronger.", "caps": "The boon was *clever. | *Devotion | was *stronger." },
+    { "say": "कल की कहानी सुनने के लिए हमें फ़ॉलो करें।", "text": "Follow for tomorrow's story.", "caps": "*Follow | for *tomorrow's | story." }
   ]
 }

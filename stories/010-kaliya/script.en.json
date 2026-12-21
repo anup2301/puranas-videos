@@ -11,46 +11,57 @@
   ],
   "lines": [
     {
+      "say": "कई फनों वाले एक नाग का सामना करने के लिए एक नन्हा बालक ज़हरीली नदी में कूद गया।",
       "text": "A little boy jumped into a poisoned river, to face a serpent with many heads.",
       "caps": "A little *boy | jumped into a *poisoned river | to face a *serpent."
     },
     {
+      "say": "कालिया नाग के विष से यमुना का पानी इतना ज़हरीला हो गया था कि ऊपर से उड़ते पक्षी तक मरकर गिर जाते थे।",
       "text": "The serpent Kaliya had poisoned the Yamuna. Even birds flying above it fell dead.",
       "caps": "*Kaliya | poisoned the *river. | Even *birds fell dead."
     },
     {
+      "say": "एक दिन ग्वाल बालों और उनकी गायों ने वो पानी पिया। सब बेजान होकर गिर पड़े।",
       "text": "One day the cowherd boys and their cows drank that water, and fell lifeless.",
       "caps": "The boys and cows | *drank the water | and fell *lifeless."
     },
     {
+      "say": "कृष्ण ने उन्हें देखा। बस एक प्यार भरी नज़र से उन्होंने सबको फिर से जीवन दे दिया।",
       "text": "Krishna saw them, and with one loving glance, he brought them back to life.",
       "caps": "One *loving glance | brought them *back to life."
     },
     {
+      "say": "फिर कृष्ण पेड़ पर चढ़े। कमर का फेंटा कसा और पानी में छलाँग लगा दी।",
       "text": "Then he climbed a tree, tightened his belt, and leaped into the water.",
       "caps": "He climbed a *tree, | tightened his *belt, | and *leaped."
     },
     {
+      "say": "कालिया क्रोध में उठा और उसने बालक को अपनी कुंडली में जकड़ लिया।",
       "text": "Kaliya rose in fury and wrapped himself around the boy.",
       "caps": "Kaliya rose in *fury | and *wrapped around him."
     },
     {
+      "say": "किनारे पर खड़े कृष्ण के सभी अपने डर से पुकार उठे।",
       "text": "On the shore, everyone who loved him cried out in fear.",
       "caps": "On the shore, | everyone *cried out."
     },
     {
+      "say": "कृष्ण ने अपना आकार बढ़ाया और बंधन तोड़ दिया। फिर नाग के फनों पर चढ़कर नाचने लगे।",
       "text": "But Krishna grew larger, and broke free. He climbed onto the serpent's hoods, and began to dance.",
       "caps": "Krishna *grew, | broke *free, | and began to *dance."
     },
     {
+      "say": "जैसे ही कोई फन उठता, कृष्ण उसे अपने पैरों से दबा देते। कालिया की सारी शक्ति खत्म हो गई।",
       "text": "Each time a head rose, he pressed it down with his feet. Kaliya was spent.",
       "caps": "Each head that rose | was *pressed down. | Kaliya was *spent."
     },
     {
+      "say": "कालिया की पत्नियों ने दया की प्रार्थना की। कृष्ण ने उसे जीवनदान दिया और यमुना से दूर भेज दिया।",
       "text": "Kaliya's wives begged for mercy. Krishna spared him, and sent him away from the Yamuna.",
       "caps": "His wives *begged for mercy. | Krishna *spared him."
     },
     {
+      "say": "नदी फिर से निर्मल हो गई। डर के बावजूद आगे बढ़ना ही साहस है। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।",
       "text": "The river was pure again. Courage is walking in anyway. Follow for more stories.",
       "caps": "The river was *pure again. | Courage is *walking in anyway. | Follow for *more stories."
     }

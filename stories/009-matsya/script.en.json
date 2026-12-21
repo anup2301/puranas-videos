@@ -11,46 +11,57 @@
   ],
   "lines": [
     {
+      "say": "एक नन्ही मछली ने राजा से अपनी जान बचाने की विनती की। वो मछली खुद भगवान थे।",
       "text": "A tiny fish begged a king to save it. That fish was God.",
       "caps": "A tiny *fish | begged a *king to save it. | That fish was *God."
     },
     {
+      "say": "राजा सत्यव्रत नदी में देवताओं को जल चढ़ा रहे थे। तभी एक छोटी सी मछली उनकी हथेलियों में आ गई।",
       "text": "King Satyavrata was offering water to the gods in a river, when a small fish swam into his hands.",
       "caps": "King *Satyavrata | offered water in a *river. | A *small fish swam into his hands."
     },
     {
+      "say": "मछली बोली, मुझे बड़ी मछलियों से बचा लीजिए। राजा को दया आई। उन्होंने उसे एक छोटे से घड़े में रख दिया।",
       "text": "The fish said: save me from the bigger fish. The king took pity and put it in a small pot.",
       "caps": "*Save me | from the bigger fish. | He put it in a *small pot."
     },
     {
+      "say": "पर मछली बढ़ती ही गई। घड़ा छोटा पड़ा तो राजा उसे तालाब में ले गए। फिर झील में, फिर नदी में और आखिर में समुद्र में।",
       "text": "But the fish kept growing. The pot was too small, so he moved it to a pond, then a lake, then a river, then the sea.",
       "caps": "It kept *growing. | A *pond. A *lake. | A *river. The *sea."
     },
     {
+      "say": "राजा समझ गए कि ये कोई साधारण मछली नहीं है। उन्होंने प्रणाम करके पूछा, आप कौन हैं?",
       "text": "The king understood this was no ordinary fish. He bowed and asked: who are you?",
       "caps": "This was no *ordinary fish. | He *bowed and asked: | who are *you?"
     },
     {
+      "say": "विशाल सुनहरी मछली के रूप में विष्णु बोले, सात दिन में पूरा संसार बाढ़ में डूब जाएगा।",
       "text": "Vishnu, as a giant golden fish, said: in seven days the world will drown in a flood.",
       "caps": "*Vishnu | as a golden fish: | in *seven days | the world will *drown."
     },
     {
+      "say": "एक बड़ी नाव आएगी। उसमें बीज, जड़ी बूटियाँ, जीव जंतु और सातों ऋषियों को बिठा लेना।",
       "text": "A great boat will come. Load it with seeds, herbs, animals, and the seven sages.",
       "caps": "A great *boat will come. | Load *seeds, herbs, | animals and the *seven sages."
     },
     {
+      "say": "बाढ़ आई तो नाव भी आ गई। राजा ने नागराज वासुकि को रस्सी बनाकर नाव को मछली के सींग से बाँध दिया।",
       "text": "When the flood came, the boat appeared. The king tied it to the fish's horn, using the serpent Vasuki as a rope.",
       "caps": "The *flood came. | He tied the boat | to the *horn, | with *Vasuki as the rope."
     },
     {
+      "say": "अँधेरे पानी में मछली नाव खींचती रही। रास्ते में भगवान ने राजा को गहरा ज्ञान दिया।",
       "text": "Through the dark waters, the fish pulled the boat, and taught the king deep wisdom as they travelled.",
       "caps": "Through the dark *waters, | the fish *pulled the boat | and taught *wisdom."
     },
     {
+      "say": "उन्होंने वेद चुराने वाले असुर हयग्रीव का भी अंत किया और पवित्र वेद वापस ले आए।",
       "text": "He also destroyed the demon Hayagriva, who had stolen the sacred Vedas, and brought them back.",
       "caps": "He destroyed *Hayagriva, | who *stole the Vedas, | and brought them *back."
     },
     {
+      "say": "आगे चलकर राजा मनु बने, एक नए युग के जनक। ऐसी और कहानियों के लिए हमें फ़ॉलो करें।",
       "text": "The king became Manu, the father of a new age. Follow for more stories.",
       "caps": "The king became *Manu, | father of a *new age. | Follow for *more stories."
     }
