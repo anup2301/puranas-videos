@@ -95,6 +95,32 @@ class HindiKatha(unittest.TestCase):
         with self.assertRaises(ValueError):
             voice.estimate_spans(np.zeros(voice.SR * 3), LINES)
 
+    @patch("urllib.request.urlopen")
+    def test_google_errors_explain_the_fix_and_never_echo_data(self, send):
+        for reason, hint in [("FREE_TIER_VERIFICATION_REQUIRED", "verification"),
+                             ("API_KEY_SERVICE_BLOCKED", "API restriction"),
+                             ("Your API key was reported as leaked", "blocked this key")]:
+            with self.subTest(reason=reason):
+                error = {"error": {"status": "PERMISSION_DENIED", "message": "private detail " + reason}}
+                send.side_effect = urllib.error.HTTPError(voice.API, 403, "dummy", None,
+                                                          io.BytesIO(json.dumps(error).encode()))
+                with self.assertRaisesRegex(RuntimeError, hint) as failure:
+                    voice.synthesize("सूरज", "dummy")
+                self.assertNotIn("private", str(failure.exception))
+                self.assertNotIn("dummy", str(failure.exception))
+
+    @patch.dict(voice.os.environ, {"MODE": "test"})
+    @patch("urllib.request.urlopen")
+    def test_manual_denial_checks_model_without_a_second_generation(self, send):
+        def denied():
+            return urllib.error.HTTPError(voice.API, 403, "private", None, io.BytesIO(b"permission denied"))
+        send.side_effect = [denied(), denied()]
+        with patch("builtins.print") as output, self.assertRaisesRegex(RuntimeError, "403"):
+            voice.synthesize("सूरज", "dummy")
+        self.assertEqual([c.args[0].get_method() for c in send.call_args_list], ["POST", "GET"])
+        self.assertIn("model lookup HTTP 403", output.call_args.args[0])
+        self.assertNotIn("private", output.call_args.args[0])
+
     def test_old_english_media_is_never_reused(self):
         entry = {"id": "017-hanuman-sun"}
         self.assertFalse(run_daily.staged_hindi(entry, dict(entry, en={})))

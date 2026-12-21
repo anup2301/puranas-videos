@@ -3,6 +3,7 @@ import base64
 import binascii
 import io
 import json
+import os
 import re
 import urllib.error
 import urllib.request
@@ -39,10 +40,81 @@ def transcript(lines):
     return text
 
 
+# Public Actions logs must never contain a Google error body. Return only fixed hints.
+ERROR_HINTS = (
+    (("free_tier_verification_required", "verify your", "verification needed", "verification is required"),
+     "Complete project or account verification in Google AI Studio."),
+    (("free_tier_unavailable", "free tier is not available", "not eligible for the free tier"),
+     "Free-tier access is unavailable for this project. Check its status in AI Studio."),
+    (("reported as leaked", "key was leaked", "key is blocked", "api_key_blocked"),
+     "Google blocked this key. Replace it in AI Studio and GitHub Actions."),
+    (("unrestricted", "standard api keys", "auth key is required"),
+     "This key type is restricted by Google. Use an AI Studio authorization key."),
+    (("api_key_invalid", "api key not valid", "api_key_expired", "invalid api key", "api key expired"),
+     "Invalid or expired Gemini API key. Update the repository secret."),
+    (("api_key_service_blocked", "api keys are not supported", "requests to this api"),
+     "The key cannot access this API. Check the Generative Language API restriction."),
+    (("api_key_http_referrer_blocked", "api_key_ip_address_blocked", "api_key_android_app_blocked",
+      "api_key_ios_app_blocked", "requests from referer", "requests from this ip"),
+     "An application restriction on the key excludes this runner."),
+    (("service_disabled", "has not been used in project", "api is disabled"),
+     "The Generative Language API is disabled for this project."),
+    (("billing", "payment required", "prepay"),
+     "Google reports a billing issue. Check the project's status in AI Studio."),
+    (("location is not supported", "unsupported_country", "country is not supported"),
+     "The service is unavailable in the request location."),
+    (("permission '", "iam_permission_denied", "iam permission"),
+     "The key's account lacks a required Google Cloud permission."),
+    (("project has been denied", "project is blocked", "project has been suspended",
+      "consumer_suspended", "consumer_invalid", "project has been disabled"),
+     "Google restricted the project. Review its status in AI Studio."),
+    (("unregistered callers", "missing a valid api key", "missing api key"),
+     "Google did not recognize the API credential."),
+    (("model is not available", "model is not found", "model not found", "access to the model",
+      "access to model", "model does not exist"),
+     "This project cannot use the selected speech model."),
+    (("invalid_argument", "invalid_request", "unknown name", "invalid json payload"),
+     "Google rejected the speech request format."),
+)
+
+
+def http_failure(exc):
+    # Match known error codes and phrases locally, without logging identifiers or keys.
+    try:
+        raw = exc.read(32768).decode("utf-8", errors="replace").lower()
+    except (OSError, AttributeError):
+        raw = ""
+    for patterns, hint in ERROR_HINTS:
+        if any(pattern in raw for pattern in patterns):
+            return hint
+    if "permission_denied" in raw or "permission denied" in raw:
+        return "Google denied access without a recognized reason. Check the project in AI Studio."
+    if "<html" in raw or "<!doctype" in raw:
+        return "The endpoint returned a web error page instead of a Gemini response."
+    return {400: "Check the key and speech request.", 401: "Check GEMINI_API_KEY.",
+            403: "Check the key and project permissions.", 404: f"Check access to {MODEL}.",
+            429: "Gemini quota or rate limit reached. Retry later."}.get(exc.code, "Retry later.")
+
+
+def check_model_access(key):
+    """Separate a project-wide denial from a speech failure on a manual test."""
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}",
+                                 headers={"x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            return "Gemini model lookup succeeded." if response.status == 200 else "Model lookup failed."
+    except urllib.error.HTTPError as exc:
+        return f"Gemini model lookup HTTP {exc.code}. {http_failure(exc)}"
+    except (OSError, ValueError):
+        return "Gemini model lookup unavailable."
+
+
 def synthesize(text, key):
     """Send one take. Keep direction out of the spoken text and secrets out of logs."""
     if not key:
         raise RuntimeError("Add GEMINI_API_KEY in the repository's Actions secrets, then retry.")
+    if re.match(r"(?i)^(?:export\s+)?GEMINI_API_KEY\s*=", key) or key[0] in ("'", '"') or any(c.isspace() for c in key):
+        raise RuntimeError("The repository secret must contain the key alone, without a label, whitespace or quotes.")
     body = {
         "model": MODEL,
         "store": False,
@@ -59,10 +131,9 @@ def synthesize(text, key):
         with urllib.request.urlopen(request, timeout=240) as response:
             result = json.load(response)
     except urllib.error.HTTPError as exc:
-        hint = {400: "Check the key and speech request.", 401: "Check GEMINI_API_KEY.",
-                403: "Check the key and project permissions.", 404: f"Check access to {MODEL}.",
-                429: "Gemini quota or rate limit reached. Retry later."}.get(exc.code, "Retry later.")
-        raise RuntimeError(f"Gemini TTS HTTP {exc.code}. {hint}") from None
+        if exc.code == 403 and os.environ.get("MODE") == "test":
+            print(check_model_access(key), flush=True)
+        raise RuntimeError(f"Gemini TTS HTTP {exc.code}. {http_failure(exc)}") from None
     except (OSError, ValueError):
         raise RuntimeError("Gemini TTS connection or response failed. Check the Actions secret and retry.") from None
 
