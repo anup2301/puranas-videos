@@ -1,0 +1,22 @@
+{
+ "title": "Jambavan Ne Yaad Dilaya, Aur Hanuman Ne Samundar Laangh Diya",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.45,
+ "music": "none",
+ "sources": [
+  "Valmiki Ramayana, Kishkindha Kanda, Sargas 65-67 (the vanaras name their leaps, Jambavan reminds Hanuman, Hanuman grows on Mount Mahendra) and Sundara Kanda, Sarga 1 (the leap). The curse of forgetting is from Uttara Kanda, Sarga 36."
+ ],
+ "lines": [
+  {"say": "सामने सौ योजन का समुद्र, और पूरी वानर सेना हिम्मत हार चुकी थी। जो इसे पार कर सकता था, वो एक कोने में चुप बैठा था।", "text": "A hundred yojanas of ocean, and the monkey army had given up. The one who could cross it sat silent."},
+  {"say": "उस पार लंका में सीता माता थीं। कोई वानर बोला, मैं दस योजन कूदूँगा। कोई बोला, बीस। पर सौ कौन लाँघे?", "text": "Sita was in Lanka. One monkey could leap ten, another twenty. But who could leap a hundred?"},
+  {"say": "और हनुमान? शाप के कारण उन्हें याद ही नहीं था कि उनमें कितना बल है।", "text": "And Hanuman? Because of the curse, he did not remember his own strength."},
+  {"say": "तब बूढ़े जाम्बवान उनके पास आए। बोले, हनुमान, तुम चुप क्यों हो? तुम तो पवनदेव के पुत्र हो!", "text": "Then old Jambavan came to him. Why are you silent? You are the son of the Wind."},
+  {"say": "याद करो! बचपन में सूरज को फल समझकर तुम आसमान में कूद गए थे। इंद्र का वज्र भी तुम्हें मिटा न सका।", "text": "Remember! As a child you leapt at the sun. Even the thunderbolt of Indra could not destroy you."},
+  {"say": "एक-एक बात के साथ हनुमान का खोया बल लौटने लगा। उनका शरीर बढ़ता गया, पहाड़ जितना विशाल!", "text": "With every word his strength returned. His body grew as big as a mountain."},
+  {"say": "महेंद्र पर्वत पर चढ़कर उन्होंने गर्जना की। उनके पैरों के नीचे पर्वत काँप उठा। और फिर, वो महा छलाँग!", "text": "He climbed Mount Mahendra and roared. The mountain shook under his feet. Then, the great leap!"},
+  {"say": "पर बीच समुद्र में कोई उनका रास्ता रोकने वाला था। कौन? जानने के लिए फ़ॉलो करें।", "text": "But in the middle of the ocean, someone was waiting. Who? Follow to find out."}
+ ]
+}
