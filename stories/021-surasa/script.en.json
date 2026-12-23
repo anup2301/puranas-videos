@@ -1,0 +1,19 @@
+{
+ "title": "Surasa Ke Muh Mein Ghus Gaye Hanuman! Phir Kya Hua?",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.45,
+ "music": "none",
+ "sources": ["Valmiki Ramayana, Sundara Kanda, Sarga 1 (Surasa's test)."],
+ "lines": [
+  {"say": "अचानक समुद्र से एक विशाल मुँह खुला, और हनुमान सीधे उसकी ओर उड़ रहे थे!", "text": "Suddenly a giant mouth opened in the sea, and Hanuman was flying straight into it!"},
+  {"say": "वो थीं सुरसा, नागों की माता। देवताओं ने उन्हें हनुमान की परीक्षा लेने भेजा था।", "text": "She was Surasa, mother of serpents. The gods had sent her to test him."},
+  {"say": "सुरसा बोलीं, तुम मेरा भोजन हो। हनुमान बोले, पहले राम का काम कर लूँ।", "text": "You are my food, she said. First let me finish the work of Ram, said Hanuman."},
+  {"say": "पर वो नहीं मानीं। हनुमान बढ़ते गए, और सुरसा का मुँह उनसे भी बड़ा होता गया।", "text": "She refused. Hanuman grew bigger, and her mouth grew even bigger."},
+  {"say": "जब मुँह सौ योजन का हुआ, हनुमान अचानक अँगूठे जितने छोटे हो गए!", "text": "When her mouth was a hundred yojanas wide, Hanuman became as small as a thumb!"},
+  {"say": "वो झट से अंदर गए और बाहर निकल आए। सुरसा मुस्कुराईं और आशीर्वाद दिया।", "text": "He flew in and came straight out. Surasa smiled and blessed him."},
+  {"say": "पर तभी किसी ने उनकी परछाईं पकड़ ली। कौन? फ़ॉलो करें।", "text": "But then someone caught his shadow. Who? Follow to find out."}
+ ]
+}
