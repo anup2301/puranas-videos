@@ -1,0 +1,19 @@
+{
+ "title": "Hanuman Ki Parchai Kisne Pakad Li? Simhika Ka Raaz",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.45,
+ "music": "none",
+ "sources": ["Valmiki Ramayana, Sundara Kanda, Sarga 1 (Simhika seizes Hanuman's shadow)."],
+ "lines": [
+  {"say": "हनुमान उड़ रहे थे, तभी अचानक हवा में उनकी रफ़्तार रुक गई। कोई उन्हें नीचे खींच रहा था!", "text": "Hanuman was flying, when suddenly he stopped in the air. Someone was pulling him down!"},
+  {"say": "उन्होंने नीचे देखा। समुद्र में सिंहिका थी, जो परछाईं पकड़कर अपना शिकार खींचती थी।", "text": "He looked down. In the sea was Simhika, who caught her prey by the shadow."},
+  {"say": "सुग्रीव ने उन्हें इसके बारे में पहले ही बताया था।", "text": "Sugriva had already warned him about her."},
+  {"say": "हनुमान ने अपना शरीर बड़ा किया, तो सिंहिका ने भी अपना मुँह पूरा खोल दिया।", "text": "Hanuman made his body grow, so Simhika opened her mouth wide."},
+  {"say": "तभी हनुमान छोटे बने, सीधे उसके मुँह में घुसे, और अंदर से ही उसे हरा दिया!", "text": "Then Hanuman became small, dove into her mouth, and defeated her from inside!"},
+  {"say": "सिंहिका समुद्र में डूब गई, और हनुमान फिर आसमान में उड़ चले।", "text": "Simhika sank into the sea, and Hanuman rose into the sky again."},
+  {"say": "अब सामने थी सोने की लंका। पर दरवाज़े पर कौन खड़ा था? फ़ॉलो करें।", "text": "Ahead was golden Lanka. But who stood at the gate? Follow to find out."}
+ ]
+}

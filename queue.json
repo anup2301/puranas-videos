@@ -20,7 +20,8 @@
   {"id": "018-hanuman-curse", "status": "done", "note": "The sages' curse on Hanuman and Jambavan reminding him before the leap to Lanka (Valmiki Ramayana, Uttara Kanda Sarga 36; Kishkindha Kanda Sarga 66). Follows 017.", "posted": "2026-12-14"},
   {"id": "019-hanuman-three-tests", "status": "done", "note": "Mainaka, Surasa and Simhika on the flight to Lanka (Valmiki Ramayana, Sundara Kanda Sarga 1). Longer emotional script (about 300 words), slow voice (bm_fable 0.66), no music. Follows 018.", "posted": "2026-12-19"},
   {"id": "020-jambavan-leap", "status": "done", "note": "Jambavan reminds Hanuman and the leap. Hindi, Hinglish title and headings.", "posted": "2026-12-22"},
-  {"id": "021-surasa", "status": "pending", "note": "Surasa's test (Sundara Kanda Sarga 1). Hindi, Hinglish headings, under 1 minute. Next: Simhika."}
+  {"id": "021-surasa", "status": "pending", "note": "Surasa's test (Sundara Kanda Sarga 1). Hindi, Hinglish headings, under 1 minute. Next: Simhika."},
+  {"id": "022-simhika", "status": "pending", "note": "Simhika catches Hanuman's shadow (Sundara Kanda Sarga 1). Planned for 2026-12-24. Next: Lankini."}
  ],
  "languages": ["en"],
  "narration_language": "hi",
