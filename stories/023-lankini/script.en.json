@@ -1,0 +1,19 @@
+{
+ "title": "Lanka Ke Darwaze Par Hanuman Ko Kisne Roka? Lankini Ki Kahani",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.45,
+ "music": "none",
+ "sources": ["Valmiki Ramayana, Sundara Kanda, Sargas 2-3 (Hanuman enters Lanka, Lankini)."],
+ "lines": [
+  {"say": "लंका के दरवाज़े पर अचानक आवाज़ गूँजी, रुको! मुझे हराए बिना कोई अंदर नहीं जाएगा।", "text": "At the gate of Lanka a voice roared, stop! No one enters without defeating me."},
+  {"say": "वो थी लंकिनी, सोने की लंका की पहरेदार।", "text": "She was Lankini, the guardian of golden Lanka."},
+  {"say": "हनुमान रात के अँधेरे में, बिल्ली जितने छोटे बनकर आए थे। फिर भी पकड़े गए।", "text": "Hanuman had come at night, as small as a cat. Still he was caught."},
+  {"say": "लंकिनी ने उन पर ज़ोर से थप्पड़ मारा।", "text": "Lankini struck him hard with her hand."},
+  {"say": "हनुमान ने बाएँ हाथ से बस एक हल्का मुक्का मारा, और लंकिनी ज़मीन पर गिर पड़ी!", "text": "Hanuman gave just one light punch with his left hand, and Lankini fell to the ground!"},
+  {"say": "तब वो बोली, ब्रह्मा जी ने कहा था, जिस दिन एक वानर तुम्हें हरा दे, समझो रावण का अंत आ गया।", "text": "Then she said, Brahma had told me: the day a monkey defeats you, the end of Ravana has come."},
+  {"say": "अब हनुमान लंका के अंदर थे। पर सीता माता कहाँ थीं? फ़ॉलो करें।", "text": "Now Hanuman was inside Lanka. But where was Sita? Follow to find out."}
+ ]
+}

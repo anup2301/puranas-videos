@@ -21,7 +21,8 @@
   {"id": "020-jambavan-leap", "status": "done", "note": "Jambavan reminds Hanuman and the leap. Hindi, Hinglish title and headings.", "posted": "2026-12-22"},
   {"id": "021-surasa", "status": "done", "note": "Surasa's test (Sundara Kanda Sarga 1). Hindi, Hinglish headings, under 1 minute. Next: Simhika.", "posted": "2026-12-23"},
   {"id": "022-simhika", "status": "pending", "note": "Simhika catches Hanuman's shadow (Sundara Kanda Sarga 1). Planned for 2026-12-24. Next: Lankini."},
-  {"id": "003-dhruva-1", "status": "pending", "note": "Hindi remake planned for 2026-12-25. English version posted 2026-11-20. Keep after 022 in this list."}
+  {"id": "003-dhruva-1", "status": "pending", "note": "Hindi remake planned for 2026-12-25. English version posted 2026-11-20. Keep after 022 in this list."},
+  {"id": "023-lankini", "status": "pending", "note": "Lankini at Lanka's gate (Sundara Kanda Sargas 2-3). Planned for 2026-12-26. Keep after 003 in this list."}
  ],
  "languages": ["en"],
  "narration_language": "hi",
