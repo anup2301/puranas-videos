@@ -1,34 +1,13 @@
 {
  "id": "003-dhruva-1",
  "book": "Bhagavata Purana",
- "sources": [
-  "Bhagavata Purana, Canto 4, chapters 8-9 (Dhruva leaves home, meets Narada). The Vishnu Purana, Book 1, chapters 11-12, tells the same story with minor differences."
- ],
+ "sources": ["Bhagavata Purana, Canto 4, chapters 8-9 (Dhruva leaves home, meets Narada). The Vishnu Purana, Book 1, chapters 11-12, tells the same story with minor differences."],
  "en": {
-  "title": "The Boy Who Refused to Accept It | Dhruva Part 1 of 2",
-  "description": "A five-year-old boy was pushed off his father's lap. His stepmother laughed. His father said nothing.\n\nSo the boy walked into the forest alone, to find the one thing no one could take from him.\n\nRetold from the Bhagavata Purana, Canto 4, chapters 8-9. The Vishnu Purana tells this story with some differences.\n\nFollow for more stories.",
-  "tags": [
-   "dhruva",
-   "bhagavata purana",
-   "puranas",
-   "hindu mythology",
-   "indian mythology",
-   "mythology stories",
-   "pole star",
-   "shorts"
-  ],
-  "facebook": "A five-year-old boy was pushed off his father's lap. His stepmother laughed. His father said nothing. So he walked into the forest alone.\n\nBhagavata Purana, Canto 4. Follow the page for a new story every day.\n\n#puranas #dhruva #hindumythology #shorts",
-  "instagram": "A five-year-old boy was pushed off his father's lap. His stepmother laughed. His father said nothing. So he walked into the forest alone. 🌟\n\nBhagavata Purana, Canto 4. Follow for a new story every day.\n\n#puranas #dhruva #bhagavatapurana #hindumythology #indianmythology",
-  "thumb": {
-   "bg": "dark",
-   "hero": "human",
-   "lines": [
-    "THE BOY WHO",
-    "REFUSED TO",
-    "ACCEPT IT"
-   ],
-   "hi": 2,
-   "size": 108
-  }
+  "title": "Pita Ki God Se Utara Gaya 5 Saal Ka Dhruva | Part 1",
+  "description": "Sauteli maa ne 5 saal ke Dhruva ko pita ki god se utaar diya, aur pita chup rahe. Phir Dhruva akela van ki or chal pada.\n\nBhagavata Purana, Canto 4, adhyay 8-9.\n\n#shorts #dhruva #puranas #vishnu #hindikahani",
+  "tags": ["dhruva", "dhruv ki kahani", "dhruva tara", "bhagavata purana", "vishnu", "puranas", "hindi kahani", "shorts"],
+  "facebook": "Sauteli maa ne 5 saal ke Dhruva ko pita ki god se utaar diya, aur pita chup rahe. Phir Dhruva akela van ki or chal pada.\n\nBhagavata Purana, Canto 4, adhyay 8-9.\n\n#dhruva #puranas #vishnu #hindikahani",
+  "instagram": "Sauteli maa ne 5 saal ke Dhruva ko pita ki god se utaar diya, aur pita chup rahe. Phir Dhruva akela van ki or chal pada.\n\nBhagavata Purana, Canto 4, adhyay 8-9.\n\n#dhruva #puranas #vishnu #hindikahani",
+  "thumb": {"bg": "dark", "hero": "human", "lines": ["GOD SE", "UTAARA GAYA", "DHRUVA"], "hi": 2, "size": 108}
  }
 }

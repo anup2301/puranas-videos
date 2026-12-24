@@ -1,122 +1,29 @@
 {
  "publish_time_ist": "21:00",
  "stories": [
-  {
-   "id": "002-prahlada-2",
-   "status": "done",
-   "note": "Already posted by hand on 2026-11-09."
-  },
-  {
-   "id": "003-dhruva-1",
-   "status": "done",
-   "posted": "2026-11-20"
-  },
-  {
-   "id": "004-dhruva-2",
-   "status": "done",
-   "posted": "2026-11-21"
-  },
-  {
-   "id": "005-gajendra",
-   "status": "done",
-   "note": "Made but never uploaded; owner decided to leave it."
-  },
-  {
-   "id": "006-vamana",
-   "status": "done",
-   "posted": "2026-11-26"
-  },
-  {
-   "id": "007-ajamila",
-   "status": "done",
-   "posted": "2026-11-27"
-  },
-  {
-   "id": "008-samudra-manthan",
-   "status": "done",
-   "posted": "2026-11-28"
-  },
-  {
-   "id": "009-matsya",
-   "status": "done",
-   "posted": "2026-11-30"
-  },
-  {
-   "id": "010-kaliya",
-   "status": "done",
-   "posted": "skipped (YouTube only; to be remade in Purana Glow with Krishna named)"
-  },
-  {
-   "id": "011-nilakantha",
-   "status": "done",
-   "posted": "2026-12-02"
-  },
-  {
-   "id": "012-shiva-wedding",
-   "status": "done",
-   "posted": "2026-12-03"
-  },
-  {
-   "id": "013-pillar-of-fire",
-   "status": "done",
-   "posted": "2026-12-05"
-  },
-  {
-   "id": "014-markandeya",
-   "status": "done",
-   "posted": "2026-12-07"
-  },
-  {
-   "id": "015-kama-burnt",
-   "status": "done",
-   "note": "Kama burnt by Shiva's third eye. Shiva Purana, Rudra Samhita. Purana Glow. No music.",
-   "posted": "2026-12-08"
-  },
-  {
-   "id": "016-parvati-test",
-   "status": "done",
-   "note": "Parvati's penance and Shiva's test (Shiva Purana, Parvati Khanda). Follows 015. Clearer, explained script.",
-   "posted": "2026-12-10"
-  },
-  {
-   "id": "017-hanuman-sun",
-   "status": "done",
-   "note": "Baby Hanuman, the sun, Indra's thunderbolt (Valmiki Ramayana, Uttara Kanda, Sarga 35). Hindi re-release of the 2026-12-12 post.",
-   "posted": "2026-12-21"
-  },
-  {
-   "id": "018-hanuman-curse",
-   "status": "done",
-   "note": "The sages' curse on Hanuman and Jambavan reminding him before the leap to Lanka (Valmiki Ramayana, Uttara Kanda Sarga 36; Kishkindha Kanda Sarga 66). Follows 017.",
-   "posted": "2026-12-14"
-  },
-  {
-   "id": "019-hanuman-three-tests",
-   "status": "done",
-   "note": "Mainaka, Surasa and Simhika on the flight to Lanka (Valmiki Ramayana, Sundara Kanda Sarga 1). Longer emotional script (about 300 words), slow voice (bm_fable 0.66), no music. Follows 018.",
-   "posted": "2026-12-19"
-  },
-  {
-   "id": "020-jambavan-leap",
-   "status": "done",
-   "note": "Jambavan reminds Hanuman and the leap. Hindi, Hinglish title and headings.",
-   "posted": "2026-12-22"
-  },
-  {
-   "id": "021-surasa",
-   "status": "done",
-   "note": "Surasa's test (Sundara Kanda Sarga 1). Hindi, Hinglish headings, under 1 minute. Next: Simhika.",
-   "posted": "2026-12-23"
-  },
-  {
-   "id": "022-simhika",
-   "status": "pending",
-   "note": "Simhika catches Hanuman's shadow (Sundara Kanda Sarga 1). Planned for 2026-12-24. Next: Lankini."
-  }
+  {"id": "002-prahlada-2", "status": "done", "note": "Already posted by hand on 2026-11-09."},
+  {"id": "004-dhruva-2", "status": "done", "posted": "2026-11-21"},
+  {"id": "005-gajendra", "status": "done", "note": "Made but never uploaded; owner decided to leave it."},
+  {"id": "006-vamana", "status": "done", "posted": "2026-11-26"},
+  {"id": "007-ajamila", "status": "done", "posted": "2026-11-27"},
+  {"id": "008-samudra-manthan", "status": "done", "posted": "2026-11-28"},
+  {"id": "009-matsya", "status": "done", "posted": "2026-11-30"},
+  {"id": "010-kaliya", "status": "done", "posted": "skipped (YouTube only; to be remade in Purana Glow with Krishna named)"},
+  {"id": "011-nilakantha", "status": "done", "posted": "2026-12-02"},
+  {"id": "012-shiva-wedding", "status": "done", "posted": "2026-12-03"},
+  {"id": "013-pillar-of-fire", "status": "done", "posted": "2026-12-05"},
+  {"id": "014-markandeya", "status": "done", "posted": "2026-12-07"},
+  {"id": "015-kama-burnt", "status": "done", "note": "Kama burnt by Shiva's third eye. Shiva Purana, Rudra Samhita. Purana Glow. No music.", "posted": "2026-12-08"},
+  {"id": "016-parvati-test", "status": "done", "note": "Parvati's penance and Shiva's test (Shiva Purana, Parvati Khanda). Follows 015. Clearer, explained script.", "posted": "2026-12-10"},
+  {"id": "017-hanuman-sun", "status": "done", "note": "Baby Hanuman, the sun, Indra's thunderbolt (Valmiki Ramayana, Uttara Kanda, Sarga 35). Hindi re-release of the 2026-12-12 post.", "posted": "2026-12-21"},
+  {"id": "018-hanuman-curse", "status": "done", "note": "The sages' curse on Hanuman and Jambavan reminding him before the leap to Lanka (Valmiki Ramayana, Uttara Kanda Sarga 36; Kishkindha Kanda Sarga 66). Follows 017.", "posted": "2026-12-14"},
+  {"id": "019-hanuman-three-tests", "status": "done", "note": "Mainaka, Surasa and Simhika on the flight to Lanka (Valmiki Ramayana, Sundara Kanda Sarga 1). Longer emotional script (about 300 words), slow voice (bm_fable 0.66), no music. Follows 018.", "posted": "2026-12-19"},
+  {"id": "020-jambavan-leap", "status": "done", "note": "Jambavan reminds Hanuman and the leap. Hindi, Hinglish title and headings.", "posted": "2026-12-22"},
+  {"id": "021-surasa", "status": "done", "note": "Surasa's test (Sundara Kanda Sarga 1). Hindi, Hinglish headings, under 1 minute. Next: Simhika.", "posted": "2026-12-23"},
+  {"id": "022-simhika", "status": "pending", "note": "Simhika catches Hanuman's shadow (Sundara Kanda Sarga 1). Planned for 2026-12-24. Next: Lankini."},
+  {"id": "003-dhruva-1", "status": "pending", "note": "Hindi remake planned for 2026-12-25. English version posted 2026-11-20. Keep after 022 in this list."}
  ],
- "languages": [
-  "en"
- ],
+ "languages": ["en"],
  "narration_language": "hi",
  "note_languages": "Hindi narration without subtitles. The en slot carries metadata for Make.com."
 }
