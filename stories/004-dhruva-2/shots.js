@@ -32,7 +32,7 @@ export function buildShots() {
     K.burst(540, GROUND - 150, 260 + 10 * Math.sin(t * 4), P.gold, 0.55); K.shadow(540, GROUND, 130);
     K.being({ x: 540, y: GROUND - 20, h: 300, kind: 'human', mood: 'calm', aura: 0, arms: K.ARMS.pray });
     for (const [gx, gy, gc] of [[220, 700, P.vishnu], [540, 560, P.gold], [860, 700, '#E0457B']]) K.being({ x: gx, y: gy, h: 340, kind: 'god', glow: gc, t, mood: 'shock', arms: [[100, 60], [-100, -60]] });
-    pill('PART 2 OF 2', 540, 215, 1.25);
+    pill('BHAAG 2', 540, 215, 1.25);
   } }); cue(0.3, 'whoosh'); cue(1.2, 'sparkle', { gain: 0.3 });
 
   // 1 · Narada tests him
@@ -40,7 +40,7 @@ export function buildShots() {
     K.heaven(t); for (const [tx, ts] of [[110, 1.3], [980, 1.2]]) tree(tx, GROUND, ts);
     K.being({ x: 300, y: GROUND, h: 680, kind: 'sage', t, arms: lt < A(1, 0.5) ? K.ARMS.point : K.ARMS.bless });
     K.being({ x: 720, y: GROUND - 20, h: 300, kind: 'human', mood: 'calm', dir: -1, aura: 0, arms: K.ARMS.pray });
-    pill(HI ? '' : 'GO HOME, CHILD', 300, GROUND - 780, 1.0);
+    pill(HI ? '' : 'GHAR LAUT JAO', 300, GROUND - 780, 1.0);
   } }); cue(cut(1), 'whoosh');
 
   // 2 · mantra, Madhuvana by the Yamuna
@@ -53,7 +53,7 @@ export function buildShots() {
   // 3 · fruit, leaves, water, air
   { const w = [0.1, 0.34, 0.58, 0.8].map((f) => A(3, f));
     add({ id: 'S04', at: cut(3), cam: [540, 800], zoom: 0.05, note: 'four tiles: fruit, leaves, water, air', draw(lt, d, t) {
-      fillAll(P.paper); const cx = [310, 770], cy = [470, 880], pos = [[cx[0], cy[0]], [cx[1], cy[0]], [cx[0], cy[1]], [cx[1], cy[1]]], names = ['MONTH 1', 'MONTH 2', 'MONTH 3', 'MONTH 4'], icons = [fruit, leaf, drop, air], sc = [1.4, 1.4, 1.4, 1.3];
+      fillAll(P.paper); const cx = [310, 770], cy = [470, 880], pos = [[cx[0], cy[0]], [cx[1], cy[0]], [cx[0], cy[1]], [cx[1], cy[1]]], names = ['MAHINA 1', 'MAHINA 2', 'MAHINA 3', 'MAHINA 4'], icons = [fruit, leaf, drop, air], sc = [1.4, 1.4, 1.4, 1.3];
       pos.forEach(([x, y], i) => { tile(x, y, 410, 350); label(HI ? '' : names[i], x, y + 125, 40); const a = eob(seg(lt, w[i] - 0.25, w[i] + 0.1)); if (a <= 0) return; ctx.save(); ctx.translate(x, y - 40); ctx.scale(a, a); icons[i](0, 0, sc[i]); ctx.restore(); });
     } }); w.forEach((x) => cue(cut(3) + x, 'pop', { gain: 0.45 })); cue(cut(3), 'whoosh'); }
 
@@ -63,7 +63,7 @@ export function buildShots() {
       ctx.save(); const tilt = eio(seg(lt, lean, lean + 0.9)) * 0.07; ctx.translate(540, GROUND); ctx.rotate(tilt); ctx.translate(-540, -GROUND);
       K.heaven(t); for (const [tx, ts] of [[110, 1.4], [980, 1.3]]) tree(tx, GROUND, ts); circle(540, GROUND - 190, 230, '#FFF4DA'); K.burst(540, GROUND - 190, 330 + 14 * Math.sin(t * 5), P.gold, 0.7);
       K.being({ x: 540, y: GROUND, h: 380, kind: 'human', mood: 'calm', aura: 0, arms: K.ARMS.pray }); ctx.restore();
-      pill(HI ? '' : 'NO BREATH', 540, 250, 1.3, '#FFB3B3');
+      pill(HI ? '' : 'SAANS BAND', 540, 250, 1.3, '#FFB3B3');
     } }); cue(cut(4), 'whoosh'); cue(cut(4) + lean, 'thud', { gain: 0.6 }); }
 
   // 5 · gods cannot breathe
@@ -102,7 +102,7 @@ export function buildShots() {
   // 9 · 36,000 years and a star that never moves
   { const k = A(9, 0.5);
     add({ id: 'S10', at: cut(9), cam: [540, 800], zoom: 0.07, note: 'crown with 36,000, then a fixed pole star', draw(lt, d, t) {
-      K.nightSky(t); const a1 = eob(seg(lt, 0.1, 0.5)); crown(540, 480, 1.6 * Math.min(1, a1)); bigText('36,000', 540, 720, 150, P.gold, Math.min(1, a1)); bigText(HI ? '' : 'YEARS AS KING', 540, 850, 56, '#FFFFFF', Math.min(1, a1));
+      K.nightSky(t); const a1 = eob(seg(lt, 0.1, 0.5)); crown(540, 480, 1.6 * Math.min(1, a1)); bigText('36,000', 540, 720, 150, P.gold, Math.min(1, a1)); bigText(HI ? '' : 'SAAL KA RAAJ', 540, 850, 56, '#FFFFFF', Math.min(1, a1));
       if (lt > k) { const a = eob(seg(lt, k, k + 0.4)); ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.5); for (let r = 1; r <= 3; r++) { ctx.beginPath(); ctx.arc(540, 1050, r * 70, 0, TAU); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 4; ctx.stroke(); } star(540, 1050, 60 * a, t * 0.4); ctx.restore(); }
     } }); cue(cut(9), 'whoosh'); cue(cut(9) + 0.2, 'pop'); cue(cut(9) + k, 'sparkle', { gain: 0.6 }); }
 
@@ -111,7 +111,7 @@ export function buildShots() {
     K.heaven(t); K.shadow(260, GROUND, 140); K.shadow(780, GROUND, 230);
     K.being({ x: 780, y: GROUND, h: 840, kind: 'god', glow: P.vishnu, t, mood: 'bless', arms: K.ARMS.four });
     K.being({ x: 260, y: GROUND - 10, h: 360, kind: 'human', mood: 'wise', dir: 1, aura: 0, arms: [[70, 60], [-60, -30]] });
-    bowl(390, GROUND - 190, 1.2, 3); pill(HI ? '' : 'A FEW BROKEN GRAINS', 330, GROUND - 480, 1.0);
+    bowl(390, GROUND - 190, 1.2, 3); pill(HI ? '' : 'KUCH TOOTE DAANE', 330, GROUND - 480, 1.0);
   } }); cue(cut(10), 'whoosh');
 
   // 11 · the seat no one can take
