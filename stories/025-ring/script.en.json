@@ -1,0 +1,19 @@
+{
+ "title": "Ram Ki Angoothi Dekh Sita Mata Kyun Ro Padin? Hanuman Ki Kahani",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.45,
+ "music": "none",
+ "sources": ["Valmiki Ramayana, Sundara Kanda, Sargas 35-38 (Sita's doubt, Rama's ring, Hanuman's words, the jewel given as a sign)."],
+ "lines": [
+  {"say": "एक छोटी सी अँगूठी ने सीता माता का सारा डर मिटा दिया।", "text": "A tiny ring took away all of Sita's fear."},
+  {"say": "सीता को डर था कि ये रावण की चाल है। हनुमान उन्हें भरोसा दिलाना चाहते थे।", "text": "Sita feared this was a trick of Ravana. Hanuman wanted her to believe him."},
+  {"say": "हनुमान ने श्रीराम की अँगूठी निकाली, जिस पर राम का नाम खुदा था।", "text": "Hanuman took out Ram's ring, with Ram's name carved on it."},
+  {"say": "सीता ने अँगूठी हाथ में ली। उनका चेहरा खिल उठा, जैसे राम ही मिल गए हों।", "text": "Sita took the ring in her hand. Her face lit up, as if she had met Ram himself."},
+  {"say": "हनुमान ने धीरे से बताया कि श्रीराम भी उनके बिना बहुत दुखी हैं।", "text": "Hanuman told her softly that Ram was heartbroken without her."},
+  {"say": "तब सीता ने अपने बालों से चूड़ामणि निकाली और हनुमान को सौंप दी।", "text": "Then Sita took a jewel from her hair and gave it to Hanuman."},
+  {"say": "वो निशानी लेकर हनुमान चले। आगे क्या हुआ? फ़ॉलो करें।", "text": "He left with that small sign of hope. What happened next? Follow us."}
+ ]
+}
