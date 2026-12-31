@@ -1,0 +1,19 @@
+{
+ "title": "Hanuman Ne Poori Ashok Vatika Kyun Ujaad Di? Ramayan Ki Kahani",
+ "voice": "bm_george",
+ "speed": 0.9,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.45,
+ "music": "none",
+ "sources": ["Valmiki Ramayana, Sundara Kanda, Sargas 41-43 (Hanuman destroys the Ashoka grove, spares the simsapa tree where Sita sat, the rakshasis report to Ravana, the guards are defeated, Hanuman's victory cry)."],
+ "lines": [
+  {"say": "सीता से मिलकर हनुमान ने रावण से मिलने की ठानी। और पूरी अशोक वाटिका उजाड़ दी!", "text": "After meeting Sita, Hanuman decided to meet Ravana. So he tore up the whole Ashoka grove!"},
+  {"say": "बड़े-बड़े पेड़ उखड़ गए। तालाब टूट गए। चारों तरफ़ बस धूल ही धूल थी।", "text": "Great trees were pulled out. Ponds were broken. There was only dust all around."},
+  {"say": "पर एक पेड़ को हनुमान ने हाथ तक नहीं लगाया। उसी के नीचे सीता माता बैठी थीं।", "text": "But Hanuman did not touch one tree. Sita was sitting beneath it."},
+  {"say": "शोर सुनकर राक्षसियाँ जाग गईं। उन्होंने रावण को ख़बर भेजी।", "text": "The noise woke the demonesses. They sent word to Ravana."},
+  {"say": "रावण ने सैनिक भेजे। हनुमान ने एक विशाल खंभा उठाया और सबको हरा दिया।", "text": "Ravana sent his soldiers. Hanuman raised a huge pillar and defeated them all."},
+  {"say": "फिर वो ऊँचे भवन पर चढ़े और श्रीराम की जय बोलकर गरजे। पूरी लंका ने सुन।", "text": "Then he climbed a tall tower and roared in praise of Ram. All of Lanka heard it."},
+  {"say": "अब रावण ने अपने सबसे बहादुर योद्धा भेजे। आगे क्या हुआ? फ़ॉलो करें।", "text": "Now Ravana sent his bravest warriors. What happened next? Follow us."}
+ ]
+}
